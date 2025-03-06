@@ -1,0 +1,38 @@
+package routes
+
+import (
+	"fixmystreet/controllers"
+	"fixmystreet/middleware"
+
+	"github.com/gin-gonic/gin"
+)
+
+func Router(r *gin.Engine) {
+	auth := r.Group("/api/auth")
+	{
+		auth.POST("/login", controllers.LoginHandler)
+		auth.POST("/signup", controllers.Signup)
+		auth.GET("/users", controllers.GetAllUsers)
+
+	}
+
+	complaints := r.Group("/api/complaints")
+	complaints.Use(middleware.Authenticator())
+
+	{
+		complaints.POST("/create", controllers.CreateComplaint)
+		complaints.GET("/all", controllers.GetUserComplaints) // Get all user's complaint if user is not admin and if admin then get all complaints from all users
+		complaints.GET("/complaint/:id", controllers.GetComplaint)
+		complaints.PUT("/update/:id", controllers.UpdateComplaint)
+		complaints.DELETE("/delete/:id", controllers.DeleteComplaint)
+
+	}
+	admin := r.Group("/api/admin")
+	admin.Use(middleware.Authenticator())
+	{
+		admin.GET("/complaints", controllers.GetAllComplaints)
+		admin.GET("/complaint/:id", controllers.GetComplaint)
+		admin.PUT("/complaint/:id", controllers.UpdateComplaint)
+		admin.DELETE("/complaint/:id", controllers.DeleteComplaint)
+	}
+}
