@@ -5,7 +5,7 @@ import "./index.css";
 import { ChakraProvider } from "@chakra-ui/react";
 import { extendTheme } from "@chakra-ui/react";
 import { BrowserRouter } from "react-router-dom";
-
+import { ThemeProvider } from "@material-tailwind/react";
 const config = {
 	initialColorMode: "dark",
 	useSystemColorMode: false,
@@ -16,9 +16,11 @@ const theme = extendTheme({ config });
 ReactDOM.createRoot(document.getElementById("root")).render(
 	<React.StrictMode>
 		<BrowserRouter>
-			<ChakraProvider theme={theme}>
+		<ThemeProvider>
+			<ChakraProvider >
 				<App />
 			</ChakraProvider>
+		</ThemeProvider>
 		</BrowserRouter>
 	</React.StrictMode>
 );
