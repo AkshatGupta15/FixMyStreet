@@ -3,7 +3,7 @@ import { API_BASE_URL } from '@/constants';
 import { useNavigate } from 'react-router-dom';
 
 const fetchComplaints = async () => {
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const token = localStorage.getItem('token');
   if (!token) {
     throw new Error('No token found');
