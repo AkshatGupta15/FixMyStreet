@@ -1,41 +1,27 @@
+import React, { useEffect, useState } from "react";
+import { CreateComplaintDialog } from "@/components/custom/CreateComplaintDialog";
+import useComplaintStore from "@/store/useComplaintStore";
 import { ComplaintCard } from "@/components/custom/complaintCard";
-import { CardPlacehoderSkeleton } from "@/components/custom/skeleton/complaintCardSkeleton";
-import { useEffect, useState } from "react";
-import useComplaints from "@/hooks/useComplaints";
 
 const HomePage = () => {
-  const { complaints, loading, error } = useComplaints();
-  const [complaintsList, setComplaintsList] = useState([]);
-  useEffect(() => {
-    setComplaintsList(complaints);
-  }, [complaints]);
+  const { complaints, loading, error, fetchComplaints } = useComplaintStore();
+  const [open, setOpen] = useState(false);
 
-  const handleDelete = (complaintID) => {
-    setComplaintsList((prevComplaints) =>
-      prevComplaints.filter((complaint) => complaint.id !== complaintID)
-    );
-  };
-  if (loading) return (
-    <div>
-      <CardPlacehoderSkeleton />
-    </div>
-  );
-  if (error) return <div>Error: {error.message}</div>;
-  console.log(complaints);
+  useEffect(() => {
+    fetchComplaints();
+  }, [fetchComplaints]);
+
+  const handleOpen = () => setOpen(!open);
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error}</p>;
+
   return (
-    <div className="p-4">
-      {complaints.length > 0 ? (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {complaintsList.map((complaint) => (
-            <ComplaintCard key={complaint.id} complaint={complaint} onDelete={handleDelete}/>
-          ))}
-        </div>
-      ) : (
-        <div className="flex flex-col items-center justify-center h-full">
-          <img src="/path/to/your/image.png" alt="No complaints" className="w-1/2 h-auto" />
-          <p className="mt-4 text-gray-500">No complaints found</p>
-        </div>
-      )}
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <CreateComplaintDialog open={open} handleOpen={handleOpen} />
+      {complaints.map((complaint) => (
+        <ComplaintCard key={complaint.id} complaint={complaint} />
+      ))}
     </div>
   );
 };

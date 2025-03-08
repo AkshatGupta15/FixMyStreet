@@ -13,11 +13,11 @@ import {
 } from "@material-tailwind/react";
 import FileUpload from "./fileUpload";
 import useShowToast from "@/hooks/useShowToast";
-import useCreateComplaint from "@/hooks/createComplaint";
+import useCreateComplaint from "@/hooks/useCreateComplaint";
 
-export function CreateComplaintDialog({ open, handleOpen, onComplaintCreated }) {
+export function CreateComplaintDialog({ open, handleOpen }) {
   const showToast = useShowToast();
-  const { loading, error1, createComplaint } = useCreateComplaint();
+  const { handleCreateComplaint, loading, error: createError } = useCreateComplaint();
   const [activeStep, setActiveStep] = useState(0);
   const [isLastStep, setIsLastStep] = useState(false);
   const [isFirstStep, setIsFirstStep] = useState(false);
@@ -87,14 +87,8 @@ export function CreateComplaintDialog({ open, handleOpen, onComplaintCreated }) 
     dataToSubmit.append("street", formData.street);
     dataToSubmit.append("image", formData.image);
 
-    try {
-      const response = await createComplaint(dataToSubmit);
-      showToast("Success", "Complaint created successfully", "success");
-      onComplaintCreated(response.data); // Call the function to update the complaints list
-      handleOpen(); // Close the dialog after submitting
-    } catch (error) {
-      showToast("Error", error.response?.data?.message || error.message, "error");
-    }
+    await handleCreateComplaint(dataToSubmit);
+    handleOpen(); // Close the dialog after submitting
   };
 
   return (

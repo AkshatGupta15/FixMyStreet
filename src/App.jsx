@@ -5,11 +5,9 @@ import PageLayout from './Layout/layout';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { SimpleRegistrationForm } from './pages/RegisterPage';
 import { LoginPage } from './pages/SignUpPage';
-import PrivateRoute from './components/PrivateRoute';
-import PublicRoute from './components/PublicRoute';
-import { CreateComplaintStepper } from './pages/CreateComplaintPage';
-import TemplateDemo from './components/custom/fileUpload';
-import FileUpload from './components/custom/fileUpload';
+import PrivateRoute from './components/privateRoute';
+import PublicRoute from './components/publicRoute';
+
 
 function App() {
   localStorage.setItem('chakra-ui-color-mode', 'light');
@@ -21,7 +19,6 @@ function App() {
         <Route path="/login" element={<PublicRoute><LoginPage /></PublicRoute>} />
 
         <Route path="/we" element={<PrivateRoute><HomePage /></PrivateRoute>} />
-        <Route path="/create" element={<PrivateRoute><CreateComplaintStepper /></PrivateRoute>} />
         {/* <Route path="/test" element={<FileUpload/>} /> */}
         {/* </Route> */}
       </Routes>
