@@ -65,7 +65,7 @@ func CreateComplaint(c *gin.Context) {
 		Description: request.Description,
 		Location:    models.Location{Lat: request.Lat, Lng: request.Lng},
 		ImageURL:    blobURL,
-		Status:      "pending",
+		Status:      "Pending",
 		Village:     request.Village,
 		Street:      request.Street,
 		ReportedAt:  time.Now(),

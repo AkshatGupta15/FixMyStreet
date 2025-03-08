@@ -44,6 +44,7 @@ export function ModelEditComplaint({ open, handleOpen, complaint, setComplaint }
 
     await updateComplaint(complaint.id, formData);
     setEditMode(false); // Exit edit mode after updating
+    handleOpen(); // Close the dialog
   };
 
   return (
