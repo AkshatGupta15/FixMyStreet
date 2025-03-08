@@ -27,7 +27,8 @@ const useComplaints = () => {
           },
         });
         const data = response.data;
-        const complaints = data.slice(0, 4);
+        // const complaints = data.slice(0, 4);
+        const complaints = data;
         // console.log(complaints);
         setComplaints(complaints);
         setLoading(false);

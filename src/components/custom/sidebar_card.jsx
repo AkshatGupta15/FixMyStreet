@@ -27,10 +27,12 @@ import {
   CubeTransparentIcon,
 } from "@heroicons/react/24/outline";
 import { CreateComplaintDialog } from "./CreateComplaintDialog";
+import useLogout from "@/hooks/useLogout";
 
 export function SidebarCard({ open, handleOpen, largeScreen }) {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [openAlert, setOpenAlert] = useState(true);
+  const {handleLogout, error} = useLogout();
 
   const handleDialogOpen = () => setDialogOpen(!dialogOpen);
 
@@ -167,7 +169,9 @@ export function SidebarCard({ open, handleOpen, largeScreen }) {
           </ListItemPrefix>
           Settings
         </ListItem>
-        <ListItem>
+        <ListItem 
+        onClick={handleLogout}
+        >
           <ListItemPrefix>
             <PowerIcon className="h-5 w-5" />
           </ListItemPrefix>

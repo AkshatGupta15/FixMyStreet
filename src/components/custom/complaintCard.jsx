@@ -6,28 +6,26 @@ import {
   CardFooter,
   Typography,
   Button,
-  Tooltip,
   IconButton,
   Dialog,
-  DialogHeader,
-  DialogBody,
-  DialogFooter,
 } from "@material-tailwind/react";
+import useDeleteComplaint from '@/hooks/useDeleteComplaint';
+import { ModelEditComplaint } from './model.EditComplaint';
 
-export function ComplaintCard({ complaint }) {
+export function ComplaintCard({ complaint, onDelete }) {
+  const [customComplaint, setComplaint] = useState(complaint);
   const user = localStorage.getItem('user');
-  const userRole = user ? JSON.parse(user).role : 'user';
   const [open, setOpen] = useState(false);
+  const { deleteComplaint, loading, error } = useDeleteComplaint();
 
   const handleOpen = () => setOpen(!open);
 
-  const handleDelete = (e) => {
+  const handleDelete = async (e) => {
     e.stopPropagation(); // Prevents triggering card click event
+    await deleteComplaint(complaint.id);
+    onDelete(complaint.id); // Call the onDelete function to remove the complaint from the list
     console.log(`Deleting complaint with id: ${complaint.id}`);
-  };
-
-  const handleStatusUpdate = () => {
-    console.log(`Updating status for complaint with id: ${complaint.id}`);
+    console.log(loading, error);
   };
 
   return (
@@ -78,51 +76,12 @@ export function ComplaintCard({ complaint }) {
       </Card>
 
       <Dialog open={open} handler={handleOpen}>
-        <DialogHeader>{complaint.title || "No Title"}</DialogHeader>
-        <DialogBody divider>
-          <Typography variant="h6" color="blue-gray">
-            Description:
-          </Typography>
-          <Typography color="gray">{complaint.description}</Typography>
-
-          <Typography variant="h6" color="blue-gray" className="mt-4">
-            Location:
-          </Typography>
-          <Typography color="gray">
-            Latitude: {complaint.location.lat}, Longitude: {complaint.location.lng}
-          </Typography>
-
-          <Typography variant="h6" color="blue-gray" className="mt-4">
-            Street:
-          </Typography>
-          <Typography color="gray">{complaint.street}</Typography>
-
-          <Typography variant="h6" color="blue-gray" className="mt-4">
-            Village:
-          </Typography>
-          <Typography color="gray">{complaint.village}</Typography>
-
-          <Typography variant="h6" color="blue-gray" className="mt-4">
-            Category:
-          </Typography>
-          <Typography color="gray">{complaint.category}</Typography>
-
-          <Typography variant="h6" color="blue-gray" className="mt-4">
-            Status:
-          </Typography>
-          <Typography color="gray">{complaint.status}</Typography>
-
-          {userRole === 'admin' && (
-            <Button variant="text" color="blue" onClick={handleStatusUpdate} className="mt-4">
-              Update Status
-            </Button>
-          )}
-        </DialogBody>
-        <DialogFooter>
-          <Button variant="text" color="red" onClick={handleOpen}>
-            Close
-          </Button>
-        </DialogFooter>
+        <ModelEditComplaint
+          open={open}
+          handleOpen={handleOpen}
+          complaint={customComplaint}
+          setComplaint={setComplaint}
+        />
       </Dialog>
     </>
   );

@@ -15,7 +15,7 @@ import FileUpload from "./fileUpload";
 import useShowToast from "@/hooks/useShowToast";
 import useCreateComplaint from "@/hooks/createComplaint";
 
-export function CreateComplaintDialog({ open, handleOpen }) {
+export function CreateComplaintDialog({ open, handleOpen, onComplaintCreated }) {
   const showToast = useShowToast();
   const { loading, error1, createComplaint } = useCreateComplaint();
   const [activeStep, setActiveStep] = useState(0);
@@ -87,8 +87,14 @@ export function CreateComplaintDialog({ open, handleOpen }) {
     dataToSubmit.append("street", formData.street);
     dataToSubmit.append("image", formData.image);
 
-    await createComplaint(dataToSubmit);
-    // handleOpen(); // Close the dialog after submitting
+    try {
+      const response = await createComplaint(dataToSubmit);
+      showToast("Success", "Complaint created successfully", "success");
+      onComplaintCreated(response.data); // Call the function to update the complaints list
+      handleOpen(); // Close the dialog after submitting
+    } catch (error) {
+      showToast("Error", error.response?.data?.message || error.message, "error");
+    }
   };
 
   return (

@@ -8,12 +8,12 @@ const PageLayout = ({ children }) => {
     const { pathname } = useLocation();
     // const [user, loading] = useAuthState(auth);
     const loading = false;
-    const user = "Ak"
-    const canRenderSidebar = pathname !== "/auth" && user;
-    const canRenderNavbar = !user && !loading && pathname !== "/auth";
+    const user = localStorage.getItem("user");
+    const canRenderSidebar = pathname !== "/login" &&  pathname !== "/register" && user;
+    const canRenderNavbar = !user && pathname !== "/login" &&  pathname !== "/register";
 
-    const checkingUserIsAuth = !user && loading;
-    if (checkingUserIsAuth) return <PageLayoutSpinner />;
+    // const checkingUserIsAuth = !user && loading;
+    // if (checkingUserIsAuth) return <PageLayoutSpinner />;
 
     return (
         <Flex className="bg-white/90 h-screen">
@@ -27,7 +27,7 @@ const PageLayout = ({ children }) => {
             {/* Navbar */}
             {canRenderNavbar ? <div>Navbar</div> : null}
             {/* the page content on the right */}
-            <Box className="flex-1 h-full overflow-y-auto ml-8 md:ml-80 p-4 scroll-smooth">
+            <Box className={`flex-1 h-full overflow-y-autop-4 scroll-smooth ${canRenderSidebar ? "ml-8 md:ml-80" : ""}`}>
                 {children || <Outlet />}
             </Box>
         </Flex>

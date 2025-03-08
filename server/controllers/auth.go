@@ -2,10 +2,23 @@ package controllers
 
 import (
 	"fixmystreet/database"
+	"fixmystreet/middleware"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
 )
+
+func WhoamiHandler(ctx *gin.Context) {
+	middleware.Authenticator()(ctx)
+	user_id := middleware.GetUserID(ctx)
+	role := middleware.GetRole(ctx)
+
+	if user_id == "" {
+		return
+	}
+
+	ctx.JSON(http.StatusOK, gin.H{"role": role, "user_id": user_id})
+}
 
 func GetAllUsers(c *gin.Context) {
 

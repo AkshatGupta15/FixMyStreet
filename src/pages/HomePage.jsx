@@ -5,7 +5,16 @@ import useComplaints from "@/hooks/useComplaints";
 
 const HomePage = () => {
   const { complaints, loading, error } = useComplaints();
+  const [complaintsList, setComplaintsList] = useState([]);
+  useEffect(() => {
+    setComplaintsList(complaints);
+  }, [complaints]);
 
+  const handleDelete = (complaintID) => {
+    setComplaintsList((prevComplaints) =>
+      prevComplaints.filter((complaint) => complaint.id !== complaintID)
+    );
+  };
   if (loading) return (
     <div>
       <CardPlacehoderSkeleton />
@@ -17,8 +26,8 @@ const HomePage = () => {
     <div className="p-4">
       {complaints.length > 0 ? (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {complaints.map((complaint) => (
-            <ComplaintCard key={complaint.id} complaint={complaint} />
+          {complaintsList.map((complaint) => (
+            <ComplaintCard key={complaint.id} complaint={complaint} onDelete={handleDelete}/>
           ))}
         </div>
       ) : (

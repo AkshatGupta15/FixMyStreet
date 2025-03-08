@@ -25,7 +25,7 @@ export function SimpleRegistrationForm() {
   };
 
   return (
-    <Card color="transparent" shadow={false}>
+    <Card color="transparent" shadow={false} className='bg-red-300 flex justify-center items-center h-screen'>
       <Typography variant="h4" color="blue-gray">
         Sign Up
       </Typography>

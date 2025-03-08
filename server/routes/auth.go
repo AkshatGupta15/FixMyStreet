@@ -10,6 +10,7 @@ import (
 func Router(r *gin.Engine) {
 	auth := r.Group("/api/auth")
 	{
+		auth.GET("/whoami", controllers.WhoamiHandler)
 		auth.POST("/login", controllers.LoginHandler)
 		auth.POST("/signup", controllers.Signup)
 		auth.GET("/users", controllers.GetAllUsers)
@@ -23,8 +24,8 @@ func Router(r *gin.Engine) {
 		complaints.POST("/create", controllers.CreateComplaint)
 		complaints.GET("/all", controllers.GetUserComplaints) // Get all user's complaint if user is not admin and if admin then get all complaints from all users
 		complaints.GET("/complaint/:id", controllers.GetComplaint)
-		complaints.PUT("/update/:id", controllers.UpdateComplaint)
-		complaints.DELETE("/delete/:id", controllers.DeleteComplaint)
+		complaints.PUT("/:id", controllers.UpdateComplaint)
+		complaints.DELETE("/:id", controllers.DeleteComplaint)
 
 	}
 	admin := r.Group("/api/admin")

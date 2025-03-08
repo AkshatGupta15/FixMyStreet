@@ -8,12 +8,12 @@ import {
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import { SidebarCard } from "./sidebar_card";
+import useLogout from "@/hooks/useLogout";
 
 export function SidebarWithLogo() {
   const [open, setOpen] = React.useState(0);
   const [openAlert, setOpenAlert] = React.useState(true);
   const [isDrawerOpen, setIsDrawerOpen] = React.useState(false);
-
   const handleOpen = (value) => {
     setOpen(open === value ? 0 : value);
   };

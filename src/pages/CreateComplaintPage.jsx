@@ -1,75 +1,75 @@
-import React, { useState } from "react";
-import { Stepper, Step, Button, Input, Textarea } from "@material-tailwind/react";
+// import React, { useState } from "react";
+// import { Stepper, Step, Button, Input, Textarea } from "@material-tailwind/react";
 
-export function CreateComplaintStepper() {
-  const [activeStep, setActiveStep] = useState(0);
-  const [isLastStep, setIsLastStep] = useState(false);
-  const [isFirstStep, setIsFirstStep] = useState(false);
-  const [formData, setFormData] = useState({
-    title: "",
-    description: "",
-    category: "",
-    latitude: "",
-    longitude: "",
-    image: null,
-  });
+// export function CreateComplaintStepper() {
+//   const [activeStep, setActiveStep] = useState(0);
+//   const [isLastStep, setIsLastStep] = useState(false);
+//   const [isFirstStep, setIsFirstStep] = useState(false);
+//   const [formData, setFormData] = useState({
+//     title: "",
+//     description: "",
+//     category: "",
+//     latitude: "",
+//     longitude: "",
+//     image: null,
+//   });
 
-  const handleNext = () => !isLastStep && setActiveStep((cur) => cur + 1);
-  const handlePrev = () => !isFirstStep && setActiveStep((cur) => cur - 1);
+//   const handleNext = () => !isLastStep && setActiveStep((cur) => cur + 1);
+//   const handlePrev = () => !isFirstStep && setActiveStep((cur) => cur - 1);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
+//   const handleChange = (e) => {
+//     const { name, value } = e.target;
+//     setFormData((prev) => ({ ...prev, [name]: value }));
+//   };
 
-  const handleImageUpload = (e) => {
-    setFormData((prev) => ({ ...prev, image: e.target.files[0] }));
-  };
+//   const handleImageUpload = (e) => {
+//     setFormData((prev) => ({ ...prev, image: e.target.files[0] }));
+//   };
 
-  return (
-    <div className="w-full py-4 px-8">
-      <Stepper
-        activeStep={activeStep}
-        isLastStep={(value) => setIsLastStep(value)}
-        isFirstStep={(value) => setIsFirstStep(value)}
-      >
-        <Step onClick={() => setActiveStep(0)}>Details</Step>
-        <Step onClick={() => setActiveStep(1)}>Location</Step>
-        <Step onClick={() => setActiveStep(2)}>Image</Step>
-      </Stepper>
+//   return (
+//     <div className="w-full py-4 px-8">
+//       <Stepper
+//         activeStep={activeStep}
+//         isLastStep={(value) => setIsLastStep(value)}
+//         isFirstStep={(value) => setIsFirstStep(value)}
+//       >
+//         <Step onClick={() => setActiveStep(0)}>Details</Step>
+//         <Step onClick={() => setActiveStep(1)}>Location</Step>
+//         <Step onClick={() => setActiveStep(2)}>Image</Step>
+//       </Stepper>
 
-      <div className="mt-8">
-        {activeStep === 0 && (
-          <div className="space-y-4">
-            <Input label="Title" name="title" value={formData.title} onChange={handleChange} />
-            <Textarea label="Description" name="description" value={formData.description} onChange={handleChange} />
-            <Input label="Category" name="category" value={formData.category} onChange={handleChange} />
-          </div>
-        )}
+//       <div className="mt-8">
+//         {activeStep === 0 && (
+//           <div className="space-y-4">
+//             <Input label="Title" name="title" value={formData.title} onChange={handleChange} />
+//             <Textarea label="Description" name="description" value={formData.description} onChange={handleChange} />
+//             <Input label="Category" name="category" value={formData.category} onChange={handleChange} />
+//           </div>
+//         )}
 
-        {activeStep === 1 && (
-          <div className="space-y-4">
-            <Input label="Latitude" name="latitude" value={formData.latitude} onChange={handleChange} />
-            <Input label="Longitude" name="longitude" value={formData.longitude} onChange={handleChange} />
-          </div>
-        )}
+//         {activeStep === 1 && (
+//           <div className="space-y-4">
+//             <Input label="Latitude" name="latitude" value={formData.latitude} onChange={handleChange} />
+//             <Input label="Longitude" name="longitude" value={formData.longitude} onChange={handleChange} />
+//           </div>
+//         )}
 
-        {activeStep === 2 && (
-          <div className="space-y-4">
-            <input type="file" accept="image/*" onChange={handleImageUpload} />
-            {formData.image && <p>Selected: {formData.image.name}</p>}
-          </div>
-        )}
-      </div>
+//         {activeStep === 2 && (
+//           <div className="space-y-4">
+//             <input type="file" accept="image/*" onChange={handleImageUpload} />
+//             {formData.image && <p>Selected: {formData.image.name}</p>}
+//           </div>
+//         )}
+//       </div>
 
-      <div className="mt-8 flex justify-between">
-        <Button onClick={handlePrev} disabled={isFirstStep}>Prev</Button>
-        {isLastStep ? (
-          <Button onClick={() => console.log("Submitting", formData)}>Submit</Button>
-        ) : (
-          <Button onClick={handleNext}>Next</Button>
-        )}
-      </div>
-    </div>
-  );
-}
+//       <div className="mt-8 flex justify-between">
+//         <Button onClick={handlePrev} disabled={isFirstStep}>Prev</Button>
+//         {isLastStep ? (
+//           <Button onClick={() => console.log("Submitting", formData)}>Submit</Button>
+//         ) : (
+//           <Button onClick={handleNext}>Next</Button>
+//         )}
+//       </div>
+//     </div>
+//   );
+// }

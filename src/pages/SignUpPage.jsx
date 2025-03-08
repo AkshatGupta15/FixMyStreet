@@ -19,7 +19,7 @@ export function LoginPage() {
   };
 
   return (
-    <Card color="transparent" shadow={false}>
+    <Card color="transparent" shadow={false} className='flex justify-center items-center h-screen'>
       <Typography variant="h4" color="blue-gray">
         Login
       </Typography>

@@ -80,7 +80,7 @@ func CreateComplaint(c *gin.Context) {
 	}
 
 	// Success Response
-	c.JSON(http.StatusOK, gin.H{
+	c.JSON(http.StatusCreated, gin.H{
 		"message": "Complaint submitted successfully",
 		// "complaint": complaint,
 	})
