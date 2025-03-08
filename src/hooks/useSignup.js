@@ -2,7 +2,7 @@ import { useState } from 'react';
 import axios from 'axios';
 import useAuthStore from "@/store/authStore";
 import useShowToast from "./useShowToast";
-import { API_BASE_URL } from "@/constanst";
+import { API_BASE_URL } from "@/constants";
 
 function useSignUpWithEmailAndPassword() {
     const [loading, setLoading] = useState(false);

@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import axios from 'axios';
 import useShowToast from './useShowToast';
-import { API_BASE_URL } from '@/constanst';
+import { API_BASE_URL } from '@/constants';
 import useAuthStore from '@/store/authStore';
+import { useNavigate } from 'react-router-dom';
 
 const useLogin = () => {
   const showToast = useShowToast();
   const loginUser = useAuthStore((state) => state.login);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const navigate = useNavigate();
 
   const login = async (inputs) => {
     if (!inputs.email || !inputs.password) {
@@ -26,6 +28,7 @@ const useLogin = () => {
         localStorage.setItem('user', JSON.stringify(user));
         loginUser(user);
         showToast('Success', 'Logged in successfully', 'success');
+        navigate('/');
       } else if (response.status === 401) {
         showToast('Error', 'Invalid credentials', 'error');
       }

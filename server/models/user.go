@@ -18,6 +18,7 @@ type Location struct {
 
 type Complaint struct {
 	ID          string    `json:"id" bson:"_id,omitempty"`
+	Title       string    `json:"title" bson:"title"`
 	UserID      string    `json:"userId" bson:"userId"`
 	Category    string    `json:"category" bson:"category"` // pothole, garbage, streetlight
 	Description string    `json:"description" bson:"description"`

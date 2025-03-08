@@ -24,6 +24,7 @@ func CreateComplaint(c *gin.Context) {
 
 	// Parse Form Data
 	var request struct {
+		Title       string  `form:"title" binding:"required"`
 		Category    string  `form:"category" binding:"required"`
 		Description string  `form:"description" binding:"required"`
 		Village     string  `form:"village" binding:"required"`
@@ -58,6 +59,7 @@ func CreateComplaint(c *gin.Context) {
 	// Create Complaint Object
 	complaint := models.Complaint{
 		ID:          userID.(string) + uuid.New().String(),
+		Title:       request.Title,
 		UserID:      userID.(string),
 		Category:    request.Category,
 		Description: request.Description,
