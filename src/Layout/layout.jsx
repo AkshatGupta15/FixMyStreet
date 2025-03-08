@@ -16,7 +16,8 @@ const PageLayout = ({ children }) => {
     if (checkingUserIsAuth) return <PageLayoutSpinner />;
 
     return (
-        <Flex className="bg-white/90 h-screen overflow-hidden">
+        <Flex className="bg-white/90 h-screen">
+        {/* <Flex className="bg-white/90 h-screen overflow-hidden"> */}
             {/* sidebar on the left */}
             {canRenderSidebar ? (
                 <Box className="fixed mt-4 w-8 md:w-80">

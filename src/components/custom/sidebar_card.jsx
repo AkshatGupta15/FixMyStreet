@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Card,
   Typography,
@@ -11,6 +11,7 @@ import {
   AccordionHeader,
   AccordionBody,
   Alert,
+  Button,
 } from "@material-tailwind/react";
 import {
   PresentationChartBarIcon,
@@ -25,8 +26,14 @@ import {
   ChevronDownIcon,
   CubeTransparentIcon,
 } from "@heroicons/react/24/outline";
+import { CreateComplaintDialog } from "./CreateComplaintDialog";
 
-export function SidebarCard({ open, handleOpen, openAlert, largeScreen }) {
+export function SidebarCard({ open, handleOpen, largeScreen }) {
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [openAlert, setOpenAlert] = useState(true);
+
+  const handleDialogOpen = () => setDialogOpen(!dialogOpen);
+
   return (
     <Card
       color={largeScreen ? "" : "transparent"}
@@ -167,6 +174,10 @@ export function SidebarCard({ open, handleOpen, openAlert, largeScreen }) {
           Log Out
         </ListItem>
       </List>
+      <Button onClick={handleDialogOpen} className="mt-4">
+        Create Complaint
+      </Button>
+      <CreateComplaintDialog open={dialogOpen} handleOpen={handleDialogOpen} />
       <Alert open={openAlert} className="mt-auto" onClose={() => setOpenAlert(false)}>
         <CubeTransparentIcon className="mb-4 h-12 w-12" />
         <Typography variant="h6" className="mb-1">

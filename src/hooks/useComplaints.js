@@ -33,7 +33,8 @@ const useComplaints = () => {
       } catch (error) {
         console.error(error);
         if (error.response && (error.response.data.error === 'invalid token')) {
-        //   localStorage.removeItem('token');
+          localStorage.removeItem('token');
+          localStorage.removeItem('user');
           navigate('/login');
         } else {
           setError(error);
