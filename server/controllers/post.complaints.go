@@ -52,6 +52,7 @@ func CreateComplaint(c *gin.Context) {
 	// Upload to Azure Blob Storage
 	blobURL, err := cdn.UploadStream(file, imageName)
 	if err != nil {
+		log.Panicln("Azure Blob Upload Error:", err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to upload image"})
 		return
 	}
