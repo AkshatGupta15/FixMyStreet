@@ -14,6 +14,7 @@ import {
 import FileUpload from "./fileUpload";
 import useShowToast from "@/hooks/useShowToast";
 import useCreateComplaint from "@/hooks/useCreateComplaint";
+import { SelectCategory } from "./category.select";
 
 export function CreateComplaintDialog({ open, handleOpen }) {
   const showToast = useShowToast();
@@ -89,6 +90,18 @@ export function CreateComplaintDialog({ open, handleOpen }) {
 
     await handleCreateComplaint(dataToSubmit);
     handleOpen(); // Close the dialog after submitting
+    setFormData({
+      title: "",
+      description: "",
+      category: "",
+      lat: null,
+      lng: null,
+      image: null,
+      village: "",
+      street: "",
+    });
+    activeStep !== 0 && setActiveStep(0); // Reset the active step to the first step
+
   };
 
   return (
@@ -121,11 +134,13 @@ export function CreateComplaintDialog({ open, handleOpen }) {
                   value={formData.description}
                   onChange={handleChange}
                 />
-                <Input
-                  label="Category"
-                  name="category"
+                <SelectCategory
                   value={formData.category}
-                  onChange={handleChange}
+                  setValue={(value) => {
+                    console.log("Selected Category ", value);
+                    setFormData((prev) => ({ ...prev, category: value }));
+                  }}
+                  disabled={false}
                 />
                 {error && (
                   <Typography color="red" className="mt-2 text-center font-extralight">

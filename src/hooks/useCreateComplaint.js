@@ -1,4 +1,3 @@
-import { useState } from "react";
 import useComplaintStore from "@/store/useComplaintStore";
 import useShowToast from "@/hooks/useShowToast";
 
@@ -10,6 +9,7 @@ const useCreateComplaint = () => {
     try {
       await addComplaint(formData);
       showToast("Success", "Complaint created successfully", "success");
+      window.location.reload();
     } catch (error) {
       showToast("Error", error.message, "error");
     }

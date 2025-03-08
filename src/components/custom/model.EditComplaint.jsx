@@ -12,13 +12,13 @@ import {
 } from "@material-tailwind/react";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import useUpdateComplaint from "@/hooks/useUpdateComplaint";
+import { SelectStatus } from "./status.select";
+import { SelectCategory } from "./category.select";
 
 export function ModelEditComplaint({ open, handleOpen, complaint, setComplaint }) {
   const [editMode, setEditMode] = useState(false);
-//   console.log(complaint)
   const user = localStorage.getItem('user');
   const userRole = user ? JSON.parse(user).role : 'user';
-//   const [loading, setLoading] = useState(false);
   const { loading, error, updateComplaint } = useUpdateComplaint();
 
   const handleChange = (e) => {
@@ -35,17 +35,16 @@ export function ModelEditComplaint({ open, handleOpen, complaint, setComplaint }
       street: complaint.street,
       lat: parseFloat(complaint.location.lat),
       lng: parseFloat(complaint.location.lng),
+      status: complaint.status,
     };
 
     if (userRole === 'admin') {
       formData.userID = complaint.userId;
-      formData.status = complaint.status;
     }
 
     await updateComplaint(complaint.id, formData);
     setEditMode(false); // Exit edit mode after updating
   };
-
 
   return (
     <>
@@ -97,19 +96,11 @@ export function ModelEditComplaint({ open, handleOpen, complaint, setComplaint }
             >
               Category
             </Typography>
-            <Input
+            <SelectCategory
               value={complaint.category}
-              onChange={handleChange}
-              name="category"
-              color="gray"
-              size="lg"
-              placeholder="Category"
-              className="placeholder:opacity-100 focus:!border-t-gray-900"
-              containerProps={{
-                className: "!min-w-full",
-              }}
-              labelProps={{
-                className: "hidden",
+              setValue={(value) => {
+                console.log("Selected Category ", value);
+                setComplaint((prev) => ({ ...prev, category: value }));
               }}
               disabled={!editMode}
             />
@@ -237,7 +228,6 @@ export function ModelEditComplaint({ open, handleOpen, complaint, setComplaint }
                 }}
                 disabled={!editMode}
               />
-              
             </div>
           </div>
           <div>
@@ -248,19 +238,11 @@ export function ModelEditComplaint({ open, handleOpen, complaint, setComplaint }
             >
               Status
             </Typography>
-            <Input
+            <SelectStatus
               value={complaint.status}
-              onChange={handleChange}
-              name="status"
-              color="gray"
-              size="lg"
-              placeholder="Status"
-              className="placeholder:opacity-100 focus:!border-t-gray-900"
-              containerProps={{
-                className: "!min-w-full",
-              }}
-              labelProps={{
-                className: "hidden",
+              setValue={(value) => {
+                console.log("Selected Status ", value);
+                setComplaint((prev) => ({ ...prev, status: value }));
               }}
               disabled={!editMode || userRole === 'user'}
             />
@@ -269,20 +251,17 @@ export function ModelEditComplaint({ open, handleOpen, complaint, setComplaint }
         <DialogFooter>
           {editMode ? (
             <div className="flex gap-4">
-            
-                <Button 
+              <Button 
                 className="ml-auto" 
                 onClick={handleStatusUpdate}
                 disabled={loading}
-                >
-
+              >
                 {loading ? "Updating..." : "Save"}
-
-            </Button>
-            {error && <Typography color="red" className="mt-2">{error}</Typography>}
-            <Button className="ml-auto" onClick={() => setEditMode(false)}>
-            Cancel
-          </Button>
+              </Button>
+              {error && <Typography color="red" className="mt-2">{error}</Typography>}
+              <Button className="ml-auto" onClick={() => setEditMode(false)}>
+                Cancel
+              </Button>
             </div>
           ) : (
             <Button className="ml-auto" onClick={() => setEditMode(true)}>

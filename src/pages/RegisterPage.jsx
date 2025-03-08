@@ -25,7 +25,7 @@ export function SimpleRegistrationForm() {
   };
 
   return (
-    <Card color="transparent" shadow={false} className='bg-red-300 flex justify-center items-center h-screen'>
+    <Card color="transparent" shadow={false} className=' flex justify-center items-center h-screen'>
       <Typography variant="h4" color="blue-gray">
         Sign Up
       </Typography>
@@ -101,7 +101,7 @@ export function SimpleRegistrationForm() {
         </Button>
         <Typography color="gray" className="mt-4 text-center font-normal">
           Already have an account?{" "}
-          <a href="#" className="font-medium text-gray-900">
+          <a href="/login" className="font-medium text-gray-900">
             Sign In
           </a>
         </Typography>
