@@ -14,7 +14,7 @@ echo "🛠️ Building frontend image..."
 docker build -t $FRONTEND_IMAGE .
 
 echo "🛠️ Building backend image..."
-docker build -t $BACKEND_IMAGE ./backend
+docker build -t $BACKEND_IMAGE ./server
 
 echo "🛑 Stopping existing containers..."
 docker stop $FRONTEND_CONTAINER $BACKEND_CONTAINER || true
