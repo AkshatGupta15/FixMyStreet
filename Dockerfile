@@ -6,12 +6,13 @@ COPY package.json package-lock.json ./
 
 RUN npm install
 
-RUN npm i -g serve
+# RUN npm i -g serve
 
 COPY . .
 
-RUN npm run build
+# RUN npm run build
 
 EXPOSE 3000
 
-CMD [ "serve", "-s", "dist" ]
+# CMD [ "serve", "-s", "dist" ]
+CMD ["npm", "run", "dev"]
