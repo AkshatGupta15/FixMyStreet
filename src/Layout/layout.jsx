@@ -20,14 +20,14 @@ const PageLayout = ({ children }) => {
         {/* <Flex className="bg-white/90 h-screen overflow-hidden"> */}
             {/* sidebar on the left */}
             {canRenderSidebar ? (
-                <Box className="fixed mt-4 w-8 md:w-80">
+                <Box className="fixed mt-4 w-8 md:w-80 z-50">
                     <SidebarWithLogo />
                 </Box>
             ) : null}
             {/* Navbar */}
             {canRenderNavbar ? <div>Navbar</div> : null}
             {/* the page content on the right */}
-            <Box className={`flex-1 h-full overflow-y-autop-4 scroll-smooth ${canRenderSidebar ? "ml-8 md:ml-80" : ""}`}>
+            <Box className={`flex-1 h-full  items-center overflow-y-autop-4 scroll-smooth mt-24 ${canRenderSidebar ? "ml-20 md:ml-80" : ""}`}>
                 {children || <Outlet />}
             </Box>
         </Flex>

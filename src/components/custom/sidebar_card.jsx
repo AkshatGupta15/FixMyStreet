@@ -44,13 +44,13 @@ export function SidebarCard({ open, handleOpen, largeScreen }) {
     >
       <div className="mb-2 flex items-center gap-4 p-4">
         <img
-          src="https://docs.material-tailwind.com/img/logo-ct-dark.png"
+          src="/logo.png"
           alt="brand"
-          className="h-8 w-8"
+          className="h-14"
         />
-        <Typography variant="h5" color="blue-gray">
+        {/* <Typography variant="h5" color="blue-gray">
           Sidebar
-        </Typography>
+        </Typography> */}
       </div>
       <List>
         <Accordion
