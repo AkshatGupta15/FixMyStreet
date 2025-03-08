@@ -1,7 +1,9 @@
 import axios from 'axios';
 import { API_BASE_URL } from '@/constants';
+import { useNavigate } from 'react-router-dom';
 
 const fetchComplaints = async () => {
+  const navigate = useNavigate();
   const token = localStorage.getItem('token');
   if (!token) {
     throw new Error('No token found');
@@ -18,7 +20,10 @@ const fetchComplaints = async () => {
     if (error.response && error.response.data.error === 'invalid token') {
       localStorage.removeItem('token');
       localStorage.removeItem('user');
-      throw new Error('Invalid token');
+      // throw new Error('Invalid token');
+      navigate('/');
+
+
     } else {
       throw error;
     }
