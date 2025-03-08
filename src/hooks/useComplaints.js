@@ -21,7 +21,7 @@ const fetchComplaints = async () => {
       localStorage.removeItem('token');
       localStorage.removeItem('user');
       // throw new Error('Invalid token');
-      navigate('/');
+      // navigate('/');
 
 
     } else {
