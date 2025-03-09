@@ -7,6 +7,10 @@ import { SimpleRegistrationForm } from './pages/RegisterPage';
 import { LoginPage } from './pages/SignUpPage';
 import PrivateRoute from './components/privateRoute';
 import PublicRoute from './components/publicRoute';
+import Dashboard from './pages/Dashboard';
+import NotFoundPage from './pages/NotFoundPage';
+import { Main } from './pages/Main';
+import Reportings from './pages/Reportings';
 
 
 function App() {
@@ -15,10 +19,13 @@ function App() {
     <PageLayout>
       <Routes>
         <Route path="/" element={<PrivateRoute><HomePage /></PrivateRoute>} />
+        <Route path="/home" element={<Main/>} />
         <Route path="/register" element={<PublicRoute><SimpleRegistrationForm /></PublicRoute>} />
         <Route path="/login" element={<PublicRoute><LoginPage /></PublicRoute>} />
 
-        <Route path="/we" element={<PrivateRoute><HomePage /></PrivateRoute>} />
+        <Route path="/stats" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
+        <Route path="/reporting" element={<PrivateRoute><Reportings /></PrivateRoute>} />
+        <Route path="*" element={<NotFoundPage/>} />
         {/* <Route path="/test" element={<FileUpload/>} /> */}
         {/* </Route> */}
       </Routes>

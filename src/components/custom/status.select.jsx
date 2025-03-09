@@ -23,7 +23,6 @@ export function SelectStatus({ value, setValue, disabled }) {
         <Option value="In Progress">In Progress</Option>
         <Option value="Resolved">Resolved</Option>
         <Option value="Closed">Closed</Option>
-        <Option value="Reopened">Reopened</Option>
       </Select>
     </div>
   );

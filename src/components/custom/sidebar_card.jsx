@@ -1,38 +1,34 @@
 import React, { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   Card,
   Typography,
   List,
   ListItem,
   ListItemPrefix,
-  ListItemSuffix,
-  Chip,
   Accordion,
   AccordionHeader,
   AccordionBody,
-  Alert,
   Button,
 } from "@material-tailwind/react";
 import {
   PresentationChartBarIcon,
-  ShoppingBagIcon,
   UserCircleIcon,
   Cog6ToothIcon,
-  InboxIcon,
   PowerIcon,
 } from "@heroicons/react/24/solid";
 import {
   ChevronRightIcon,
   ChevronDownIcon,
-  CubeTransparentIcon,
 } from "@heroicons/react/24/outline";
 import { CreateComplaintDialog } from "./CreateComplaintDialog";
 import useLogout from "@/hooks/useLogout";
 
 export function SidebarCard({ open, handleOpen, largeScreen }) {
+  const { pathname } = useLocation();
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [openAlert, setOpenAlert] = useState(true);
-  const {handleLogout, error} = useLogout();
+  const { handleLogout, error } = useLogout();
+  const navigate = useNavigate();
 
   const handleDialogOpen = () => setDialogOpen(!dialogOpen);
 
@@ -43,14 +39,13 @@ export function SidebarCard({ open, handleOpen, largeScreen }) {
       className="h-[calc(100vh-2rem)] w-full max-w-[20rem] p-4 shadow-xl shadow-blue-gray-900/5"
     >
       <div className="mb-2 flex items-center gap-4 p-4">
-        <img
+       <a href="/home">
+       <img
           src="/logo.png"
           alt="brand"
           className="h-14"
         />
-        {/* <Typography variant="h5" color="blue-gray">
-          Sidebar
-        </Typography> */}
+       </a>
       </div>
       <List>
         <Accordion
@@ -72,31 +67,41 @@ export function SidebarCard({ open, handleOpen, largeScreen }) {
               <ListItemPrefix>
                 <PresentationChartBarIcon className="h-5 w-5" />
               </ListItemPrefix>
-              <Typography color="blue-gray" className="mr-auto font-normal">
+              <Typography color="blue-gray"
+               className="mr-auto font-normal">
                 Dashboard
               </Typography>
             </AccordionHeader>
           </ListItem>
           <AccordionBody className="py-1">
-            <List className="p-0">
-              <ListItem>
+            <List 
+            className="p-0"
+             >
+              <ListItem 
+               onClick={() => navigate('/stats')}
+               className={`${pathname === "/stats" ? "bg-gray-200" : ""}`}
+               >
                 <ListItemPrefix>
                   <ChevronRightIcon strokeWidth={3} className="h-3 w-5" />
                 </ListItemPrefix>
                 Analytics
               </ListItem>
-              <ListItem>
+              <ListItem 
+              onClick={() => navigate('/reporting')}
+              className={`${pathname === "/reporting" ? "bg-gray-200" : ""}`}
+
+              >
                 <ListItemPrefix>
                   <ChevronRightIcon strokeWidth={3} className="h-3 w-5" />
                 </ListItemPrefix>
                 Reporting
               </ListItem>
-              <ListItem>
+              {/* <ListItem onClick={() => navigate('/projects')}>
                 <ListItemPrefix>
                   <ChevronRightIcon strokeWidth={3} className="h-3 w-5" />
                 </ListItemPrefix>
                 Projects
-              </ListItem>
+              </ListItem> */}
             </List>
           </AccordionBody>
         </Accordion>
@@ -111,51 +116,17 @@ export function SidebarCard({ open, handleOpen, largeScreen }) {
             />
           }
         >
-          <ListItem className="p-0" selected={open === 2}>
-            <AccordionHeader
-              onClick={() => handleOpen(2)}
-              className="border-b-0 p-3"
-            >
-              <ListItemPrefix>
-                <ShoppingBagIcon className="h-5 w-5" />
-              </ListItemPrefix>
-              <Typography color="blue-gray" className="mr-auto font-normal">
-                E-Commerce
-              </Typography>
-            </AccordionHeader>
-          </ListItem>
-          <AccordionBody className="py-1">
-            <List className="p-0">
-              <ListItem>
-                <ListItemPrefix>
-                  <ChevronRightIcon strokeWidth={3} className="h-3 w-5" />
-                </ListItemPrefix>
-                Orders
-              </ListItem>
-              <ListItem>
-                <ListItemPrefix>
-                  <ChevronRightIcon strokeWidth={3} className="h-3 w-5" />
-                </ListItemPrefix>
-                Products
-              </ListItem>
-            </List>
-          </AccordionBody>
         </Accordion>
-        <hr className="my-2 border-blue-gray-50" />
-        <ListItem>
+        <ListItem 
+        onClick={()=> navigate("/")}
+        className={`${pathname === "/" ? "bg-gray-200" : ""}`}
+
+        
+        >
           <ListItemPrefix>
-            <InboxIcon className="h-5 w-5" />
+            <UserCircleIcon className="h-5 w-5" />
           </ListItemPrefix>
-          Inbox
-          <ListItemSuffix>
-            <Chip
-              value="14"
-              size="sm"
-              variant="ghost"
-              color="blue-gray"
-              className="rounded-full"
-            />
-          </ListItemSuffix>
+          Your Complaints
         </ListItem>
         <ListItem>
           <ListItemPrefix>
@@ -169,9 +140,7 @@ export function SidebarCard({ open, handleOpen, largeScreen }) {
           </ListItemPrefix>
           Settings
         </ListItem>
-        <ListItem 
-        onClick={handleLogout}
-        >
+        <ListItem onClick={handleLogout}>
           <ListItemPrefix>
             <PowerIcon className="h-5 w-5" />
           </ListItemPrefix>
@@ -182,30 +151,26 @@ export function SidebarCard({ open, handleOpen, largeScreen }) {
         Create Complaint
       </Button>
       <CreateComplaintDialog open={dialogOpen} handleOpen={handleDialogOpen} />
-      <Alert open={openAlert} className="mt-auto" onClose={() => setOpenAlert(false)}>
-        <CubeTransparentIcon className="mb-4 h-12 w-12" />
-        <Typography variant="h6" className="mb-1">
-          Upgrade to PRO
+      <Card className="p-4 shadow-md rounded-lg mt-auto">
+        <Typography variant="h6" className="mb-2">
+          How to Use
         </Typography>
         <Typography variant="small" className="font-normal opacity-80">
-          Upgrade to Material Tailwind PRO and get even more components, plugins, advanced features
-          and premium.
+          - 📌 Submit a new pothole complaint with location details. <br />
+          - 📊 Track the status of your submitted complaints. <br />
+          - 🔍 Filter complaints by village or category.
         </Typography>
-        <div className="mt-4 flex gap-3">
+        <div className="mt-4 flex justify-end">
           <Typography
             as="a"
-            href="#"
+            href="/terms"
             variant="small"
-            className="font-medium opacity-80"
-            onClick={() => setOpenAlert(false)}
+            className="font-medium text-blue-500"
           >
-            Dismiss
-          </Typography>
-          <Typography as="a" href="#" variant="small" className="font-medium">
-            Upgrade Now
+            Terms & Conditions
           </Typography>
         </div>
-      </Alert>
+      </Card>
     </Card>
   );
 }

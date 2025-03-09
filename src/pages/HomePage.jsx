@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { CreateComplaintDialog } from "@/components/custom/CreateComplaintDialog";
 import useComplaintStore from "@/store/useComplaintStore";
 import { ComplaintCard } from "@/components/custom/complaintCard";
+import Loader from "@/components/custom/Loader";
+import { Button, Typography } from "@material-tailwind/react";
 const HomePage = () => {
   const { complaints, loading, error, fetchComplaints } = useComplaintStore();
   const [open, setOpen] = useState(false);
@@ -17,7 +19,7 @@ const HomePage = () => {
 
   const handleOpen = () => setOpen(!open);
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return  <Loader/>;
   if (error) return <p>Error: {error}</p>;
 
   return (
@@ -34,22 +36,22 @@ const HomePage = () => {
   <img 
     src="/no_data.jpg" 
     alt="No complaints found" 
-    className="w-full max-w-md mx-auto mb-8" 
+    className="w-96 max-w-md mx-auto mb-8" 
     loading="lazy" 
   />
-  <p className="text-4xl font-light text-gray-800 mb-4 text-center">
+  <Typography variant="h5" className=" text-gray-600 mb-4 text-center uppercase">
     No complaints found
-  </p>
-  <p className="text-lg text-gray-600 mb-8 text-center">
+  </Typography>
+  <p className="text-lg text-gray-600 mb-8 text-center font-extralight">
     Create a complaint from the sidebar to get started.
   </p>
-  <button 
-    className="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition duration-300 ease-in-out"
+  <Button
+    className="bg-blue-800 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition duration-300 ease-in-out"
     aria-label="Create Complaint"
     onClick={handleDialogOpenForComplaintCreation}
   >
     Create Complaint
-  </button>
+  </Button>
   <CreateComplaintDialog open={createComplaintDialogBox} handleOpen={handleDialogOpenForComplaintCreation} />
 
 </div>

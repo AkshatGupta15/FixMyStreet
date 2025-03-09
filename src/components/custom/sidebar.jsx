@@ -33,11 +33,9 @@ export function SidebarWithLogo() {
           )}
         </IconButton>
       </div>
-      {/* Show the sidebar directly on large screens */}
       <div className="hidden md:block">
         <SidebarCard open={open} handleOpen={handleOpen} openAlert={openAlert} largeScreen={true} />
       </div>
-      {/* Drawer for mobile screens */}
       <Drawer open={isDrawerOpen} onClose={closeDrawer}>
         <SidebarCard open={open} handleOpen={handleOpen} openAlert={openAlert} largeScreen={false} />
       </Drawer>
