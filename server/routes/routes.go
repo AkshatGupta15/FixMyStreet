@@ -31,9 +31,7 @@ func Router(r *gin.Engine) {
 	admin := r.Group("/api/admin")
 	admin.Use(middleware.Authenticator())
 	{
-		admin.GET("/complaints", controllers.GetAllComplaints)
-		admin.GET("/complaint/:id", controllers.GetComplaint)
-		admin.PUT("/complaint/:id", controllers.UpdateComplaint)
-		admin.DELETE("/complaint/:id", controllers.DeleteComplaint)
+		// admin.GET(("/stats"), controllers.GetStats)
+
 	}
 }
