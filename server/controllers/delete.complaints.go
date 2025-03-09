@@ -20,16 +20,27 @@ func DeleteComplaint(c *gin.Context) {
 		return
 	}
 	role := c.GetString("role")
-	var pk azcosmos.PartitionKey
+	var req struct {
+		UserId string `json:"userID"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil {
+		log.Printf("Failed to bind JSON: %v", err)
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Failed to bind JSON"})
+		return
+	}
+	fmt.Printf("Request: %v\n", req)
+	complaintID := c.Param("id")
+
+	fmt.Printf("Complaint ID: %v\n", complaintID)
+	fmt.Printf("User ID: %v\n", req.UserId)
+	fmt.Printf("User ID: %v\n", user)
+
 	if role == "admin" {
-		pk = azcosmos.PartitionKey{}
-	} else {
-		pk = azcosmos.NewPartitionKeyString(user.(string))
+		user = req.UserId
 	}
 
-	complaintID := c.Param("id")
-	fmt.Printf("Complaint ID: %v\n", complaintID)
-	fmt.Printf("User ID: %v\n", user)
+	pk := azcosmos.NewPartitionKeyString(user.(string))
+
 	// Delete the complaint using the ID and userID (partition key)
 
 	item, err := database.DB.ComplaintClient.DeleteItem(context.TODO(), pk, complaintID, nil)

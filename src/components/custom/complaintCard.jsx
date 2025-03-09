@@ -14,15 +14,16 @@ import { ModelEditComplaint } from './model.EditComplaint';
 
 export function ComplaintCard({ complaint, onDelete }) {
   const [customComplaint, setComplaint] = useState(complaint);
-  const user = localStorage.getItem('user');
+  // const user = JSON.parse(localStorage.getItem("user"));
   const [open, setOpen] = useState(false);
   const { handleDeleteComplaint, loading, error } = useDeleteComplaint();
 
   const handleOpen = () => setOpen(!open);
+  console.log(complaint);
 
   const handleDelete = async (e) => {
     e.stopPropagation(); // Prevents triggering card click event
-    await handleDeleteComplaint(complaint.id);
+    await handleDeleteComplaint(complaint.id, complaint.userId);
     // onDelete(complaint?.id); // Call the onDelete function to remove the complaint from the list
     console.log(`Deleting complaint with id: ${complaint.id}`);
     console.log(loading, error);

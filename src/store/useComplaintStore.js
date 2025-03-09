@@ -42,7 +42,7 @@ const useComplaintStore = create((set) => ({
     }
   },
 
-  deleteComplaint: async (complaintID) => {
+  deleteComplaint: async (complaintID, userID) => {
     set({ loading: true, error: null });
     const token = localStorage.getItem('token');
     if (!token) {
@@ -54,7 +54,9 @@ const useComplaintStore = create((set) => ({
       await axios.delete(`${API_BASE_URL}/api/complaints/${complaintID}`, {
         headers: {
           Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
         },
+        data: { userID }, // Include userID in the data payload
       });
       set((state) => ({
         complaints: state.complaints.filter((complaint) => complaint.id !== complaintID),

@@ -8,9 +8,9 @@ const useDeleteComplaint = () => {
   const { deleteComplaint, loading, error } = useComplaintStore();
   const navigate = useNavigate();
 
-  const handleDeleteComplaint = async (complaintID) => {
+  const handleDeleteComplaint = async (complaintID, userID) => {
     try {
-      await deleteComplaint(complaintID);
+      await deleteComplaint(complaintID,userID);
       showToast("Success", "Complaint deleted successfully", "success");
     } catch (error) {
       showToast("Error", error.message, "error");
