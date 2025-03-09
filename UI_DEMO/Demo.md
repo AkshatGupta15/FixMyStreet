@@ -2,6 +2,7 @@
 
 ## Dashboard & Insights
 The dashboard provides an overview of complaints by category, status, and village.
+Using Azure Function HTTP Trigger For Fetching Stats
 
 ### Analyst Page 
 Displays the number of complaints categorized by status, category, and village.
