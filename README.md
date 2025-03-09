@@ -97,8 +97,15 @@ The application is deployed on an **Azure VM** at **[http://4.213.63.10/](http:/
 - **Viper** for configuration management to handle environment settings.
 
 ---
-## UI & Demo
-(Screenshots of the dashboard, complaint submission form, and admin panel.)
+
+
+## UI & Demo  
+To explore the user interface, navigate to the `UI_DEMO` directory and open `Demo.md`.  
+This file contains screenshots showcasing various UI components, including:  
+- The **dashboard**, displaying complaint statistics and insights.  
+- The **complaint submission process**, detailing step-by-step entry fields.  
+- The **admin panel**, where administrators can review and manage complaints.  
+
 
 ---
 ## Future Enhancements
