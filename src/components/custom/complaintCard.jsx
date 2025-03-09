@@ -23,7 +23,7 @@ export function ComplaintCard({ complaint, onDelete }) {
   const handleDelete = async (e) => {
     e.stopPropagation(); // Prevents triggering card click event
     await handleDeleteComplaint(complaint.id);
-    onDelete(complaint.id); // Call the onDelete function to remove the complaint from the list
+    // onDelete(complaint?.id); // Call the onDelete function to remove the complaint from the list
     console.log(`Deleting complaint with id: ${complaint.id}`);
     console.log(loading, error);
   };

@@ -6,7 +6,6 @@ export default function FileUpload({ onFileSelect }) {
   const [error, setError] = useState(null);
   const [previewUrl, setPreviewUrl] = useState("");
   const fileInputRef = useRef(null); // Ref for the file input
-  
 
   const handleFileChange = (event) => {
     const selectedFile = event.target.files[0];
@@ -67,15 +66,17 @@ export default function FileUpload({ onFileSelect }) {
         };
       });
     } else {
-      setFile(selectedFile);
-      setPreviewUrl(URL.createObjectURL(selectedFile));
-      onFileSelect(selectedFile); // Call the callback function with the selected file
+      setError("Please select an image file.");
+      setFile(null);
+      setPreviewUrl("");
+      onFileSelect(null); // Call the callback function with null to clear the file
     }
   };
 
   const handleRemoveFile = () => {
     setFile(null);
     setPreviewUrl("");
+    setError(null);
     if (fileInputRef.current) {
       fileInputRef.current.value = ""; // Clear the file input value
     }
@@ -96,7 +97,7 @@ export default function FileUpload({ onFileSelect }) {
     <div className="sm:max-w-lg w-full p-1 rounded-xl z-10">
       <div className="text-center">
         <h2 className="mt-5 text-3xl font-bold text-gray-900">File Upload!</h2>
-        <p className="mt-2 text-sm text-gray-400">Lorem ipsum is placeholder text.</p>
+        <p className="mt-2 text-sm text-gray-400">Upload your image files here.</p>
       </div>
       <form className="mt-8 space-y-3" onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 space-y-2">
@@ -141,7 +142,7 @@ export default function FileUpload({ onFileSelect }) {
                       alt="upload icon"
                     />
                     <p className="pointer-none text-gray-500">
-                      <span className="text-sm">Drag and drop</span> files here or
+                      <span className="text-sm">Drag and drop</span> image files here or
                       <label
                         htmlFor="file-upload"
                         className="text-blue-600 hover:underline cursor-pointer"
@@ -163,8 +164,9 @@ export default function FileUpload({ onFileSelect }) {
             </div>
           </div>
         </div>
+        {error && <p className="text-sm text-red-500">{error}</p>}
         <p className="text-sm text-gray-300">
-          <span>File type: doc, pdf, images</span>
+          <span>File type: images (jpg, png, etc.)</span>
         </p>
         {/* <div>
           <button

@@ -17,7 +17,6 @@ import useCreateComplaint from "@/hooks/useCreateComplaint";
 import { SelectCategory } from "./category.select";
 
 export function CreateComplaintDialog({ open, handleOpen }) {
-  const showToast = useShowToast();
   const { handleCreateComplaint, loading, error: createError } = useCreateComplaint();
   const [activeStep, setActiveStep] = useState(0);
   const [isLastStep, setIsLastStep] = useState(false);
@@ -158,6 +157,7 @@ export function CreateComplaintDialog({ open, handleOpen }) {
                   value={formData.lat}
                   type="number"
                   onChange={handleChange}
+                  placeholder="eg: 6.5244"
                 />
                 <Input
                   label="Longitude"
@@ -165,6 +165,7 @@ export function CreateComplaintDialog({ open, handleOpen }) {
                   value={formData.lng}
                   type="number"
                   onChange={handleChange}
+                  placeholder="eg: 3.3792"
                 />
                 <Input
                   label="Village"
@@ -200,7 +201,7 @@ export function CreateComplaintDialog({ open, handleOpen }) {
           </div>
         </div>
       </DialogBody>
-      <DialogFooter>
+      <DialogFooter className="flex justify-between">
         <Button onClick={handlePrev} disabled={isFirstStep}>
           Prev
         </Button>

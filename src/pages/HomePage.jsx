@@ -4,7 +4,10 @@ import useComplaintStore from "@/store/useComplaintStore";
 import { ComplaintCard } from "@/components/custom/complaintCard";
 import Loader from "@/components/custom/Loader";
 import { Button, Typography } from "@material-tailwind/react";
+import { ErrorPage } from "@/components/custom/ErrorPage";
 const HomePage = () => {
+  const user = JSON.parse(localStorage.getItem("user"));
+  const role = user.role;
   const { complaints, loading, error, fetchComplaints } = useComplaintStore();
   const [open, setOpen] = useState(false);
   const [createComplaintDialogBox, setCreateComplaintDialogBox] = useState(false);
@@ -20,17 +23,23 @@ const HomePage = () => {
   const handleOpen = () => setOpen(!open);
 
   if (loading) return  <Loader/>;
-  if (error) return <p>Error: {error}</p>;
+  if (error) return <ErrorPage error={error}/>;
 
   return (
     <div>
       {complaints ? (
+        <>
+        <div className=" uppercase text-2xl font-bold text-gray-600 mt-4 mb-4 ml-8">
+          <div> {role === "admin" ? "All Complaints": "My Complaints"} <span className="text-xs">{role === "admin"? " (Admin Account)": ""}</span></div>
+        </div>
+      
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <CreateComplaintDialog open={open} handleOpen={handleOpen} />
           {complaints.map((complaint) => (
             <ComplaintCard key={complaint.id} complaint={complaint} />
           ))}
         </div>
+        </>
       ) : (
         <div className="w-full h-screen flex flex-col items-center justify-center p-4">
   <img 

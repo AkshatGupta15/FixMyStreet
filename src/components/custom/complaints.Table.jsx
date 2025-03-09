@@ -112,26 +112,15 @@ export function ComplaintsTable({ complaints }) {
   return (
     <Card className="h-full w-full">
       <CardHeader floated={false} shadow={false} className="rounded-none">
-        <div className="mb-8 flex items-center justify-between gap-8">
+        <div className="mb-2 flex items-center justify-between gap-8">
           <div>
-            <Typography variant="h3" color="blue-gray">
+            <Typography variant="h5" color="blue-gray">
               Complaints list
             </Typography>
-            <Typography color="gray" className="mt-1 font-extralight">
+            <Typography color="gray" className="mt-1 font-normal">
               See information about all complaints
             </Typography>
           </div>
-        </div>
-        <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-          {/* <Tabs value={activeTab} className="w-full md:w-max" onChange={(value) => setActiveTab(value)}>
-            <TabsHeader>
-              {TABS.map(({ label, value }) => (
-                <Tab key={value} value={value} className="!min-w-max">
-                  &nbsp;&nbsp;{label}&nbsp;&nbsp;
-                </Tab>
-              ))}
-            // </TabsHeader>
-          </Tabs> */}
           <div className="w-full md:w-72">
             <Input
               label="Search"
@@ -246,7 +235,6 @@ export function ComplaintsTable({ complaints }) {
                       {complaint.street}
                     </Typography>
                   </td>
-                 
                 </tr>
               );
             })}
@@ -267,7 +255,7 @@ export function ComplaintsTable({ complaints }) {
         </div>
       </CardFooter>
 
-      <Dialog open={isModalOpen} handler={handleCloseModal}>
+      <Dialog open={isModalOpen} handler={handleCloseModal} >
         <DialogHeader>Complaint Details</DialogHeader>
         <DialogBody divider>
           {selectedComplaint && (
@@ -294,7 +282,7 @@ export function ComplaintsTable({ complaints }) {
                 <strong>Street:</strong> {selectedComplaint.street}
               </Typography>
               {selectedComplaint.imageUrl && (
-                <img src={selectedComplaint.imageUrl} alt={selectedComplaint.title} className="mt-4 max-w-full h-auto" />
+                <img src={selectedComplaint.imageUrl} alt={selectedComplaint.title} className="mt-4 max-w-60" />
               )}
             </div>
           )}

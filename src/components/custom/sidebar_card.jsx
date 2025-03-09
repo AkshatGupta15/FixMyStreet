@@ -39,7 +39,7 @@ export function SidebarCard({ open, handleOpen, largeScreen }) {
       className="h-[calc(100vh-2rem)] w-full max-w-[20rem] p-4 shadow-xl shadow-blue-gray-900/5"
     >
       <div className="mb-2 flex items-center gap-4 p-4">
-       <a href="/home">
+       <a href="/">
        <img
           src="/logo.png"
           alt="brand"

@@ -2,7 +2,7 @@ import React from 'react';
 
 const NotFoundPage = () => {
   return (
-    <div className=" fixed  top-0 w-screen h-screen bg-blue-100 flex items-center p-5 lg:p-20 overflow-hidden">
+    <div className=" fixed  top-0 left-0 w-screen h-screen bg-blue-100 flex items-center p-5 lg:p-20 overflow-hidden">
       <div className="flex-1 min-h-full min-w-full rounded-3xl bg-white shadow-xl p-5 lg:p-10 text-gray-800 relative md:flex items-center text-center md:text-left">
         <div className="w-full md:w-1/2">
           <div className="mb-10 lg:mb-20">
