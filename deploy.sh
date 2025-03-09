@@ -1,10 +1,11 @@
 #!/bin/bash
 
+# Define variables
 FRONTEND_IMAGE="fixmystreet-frontend"
 BACKEND_IMAGE="fixmystreet-backend"
 FRONTEND_CONTAINER="fixmystreet_frontend"
 BACKEND_CONTAINER="fixmystreet_backend"
-CONSTANTS_FILE="src/constants.js"
+ENV_FILE=".env"
 
 # Determine API_BASE_URL based on the argument
 if [ "$1" == "1" ]; then
@@ -15,8 +16,9 @@ else
     API_BASE_URL="http://localhost:8080"  # Default to local
 fi
 
+# Write API_BASE_URL to .env
 echo "🔧 Setting API_BASE_URL to $API_BASE_URL..."
-sed -i 's|^export const API_BASE_URL = .*|export const API_BASE_URL = "'"$API_BASE_URL"'";|' "$CONSTANTS_FILE"
+echo "VITE_API_BASE_URL=$API_BASE_URL" > "$ENV_FILE"
 
 echo "🚀 Pulling latest changes..."
 git fetch origin

@@ -14,4 +14,7 @@ export default defineConfig({
     port: 3000,      // Ensure Vite runs on 3000
     host: '0.0.0.0', // Allows external access inside Docker
   },
+  define: {
+    'process.env': process.env, // Optional: Ensure Vite reads env variables
+  }
 })
