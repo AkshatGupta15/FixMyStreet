@@ -19,7 +19,6 @@ export function ComplaintCard({ complaint, onDelete }) {
   const { handleDeleteComplaint, loading, error } = useDeleteComplaint();
 
   const handleOpen = () => setOpen(!open);
-  console.log(complaint);
 
   const handleDelete = async (e) => {
     e.stopPropagation(); // Prevents triggering card click event

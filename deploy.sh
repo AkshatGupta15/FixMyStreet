@@ -5,6 +5,11 @@ FRONTEND_IMAGE="fixmystreet-frontend"
 BACKEND_IMAGE="fixmystreet-backend"
 FRONTEND_CONTAINER="fixmystreet_frontend"
 BACKEND_CONTAINER="fixmystreet_backend"
+CONSTANTS_FILE="src/constants.js"
+PRODUCTION_URL="http://4.213.63.10"
+
+echo "🔧 Updating API_BASE_URL to production..."
+sed -i 's|^export const API_BASE_URL = .*|export const API_BASE_URL = "'"$PRODUCTION_URL"'";|' "$CONSTANTS_FILE"
 
 echo "🚀 Pulling latest changes..."
 git fetch origin
