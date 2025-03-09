@@ -28,11 +28,12 @@ app = func.FunctionApp(http_auth_level=func.AuthLevel.FUNCTION)
 #         status_code=201
 #     )
 
-@app.route(route="GetStats2", methods=["GET"])
+@app.route(route="Testing", methods=["GET"])
 def get_stats(req: func.HttpRequest) -> func.HttpResponse:
-    logging.info('Processing a get stats request.')
+    logging.info('Processing a Test request.')
 
     stats = {
+        "Data": "This is a test data",
         "total_complaints": 100,
         "resolved_complaints": 80,
         "pending_complaints": 20

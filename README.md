@@ -1,139 +1,113 @@
+# FixMyStreet - Pothole Complaint Management System
 
-# FixMyStreet
+## Overview
+FixMyStreet is a modern pothole complaint management system built using **React (Frontend)** and **Golang (Backend)**. It allows users to report potholes, track complaint statuses, and gain insights through a detailed dashboard.
 
-FixMyStreet is a web application that allows users to report and manage street-related issues such as potholes, broken streetlights, and other public infrastructure problems. The application uses **Azure Cosmos DB** for data storage and **Azure Blob Storage** for image uploads.
-
----
-
-## Table of Contents
-
-1. [Features](#features)
-2. [Prerequisites](#prerequisites)
-3. [Installation](#installation)
-4. [Project Structure](#project-structure)
-5. [API Endpoints](#api-endpoints)
-6. [License](#license)
+The application is deployed on an **Azure VM** at **[http://4.213.63.10/](http://4.213.63.10/)** and leverages **Azure Cosmos DB** for data storage, **Azure Blob Storage** for file uploads, and **Docker** for containerization.
 
 ---
-
 ## Features
+### 🌟 **User Features**
+- **Dashboard**: View all complaints and statistics categorized by status and location.
+- **Complaint Management**: Easily create, edit, and delete complaints.
+- **Authentication**: Secure login using JWT.
+- **File Uploads**: Users can upload images and documents to support their complaints.
 
-- **User Authentication and Authorization**: Secure user login and signup with JWT-based authentication.
-- **Report and Manage Issues**: Users can report street-related issues and track their status.
-- **Image Uploads**: Upload images to provide visual context for reported issues.
-- **Admin Panel**: Admins can manage all reported issues and user accounts.
+### 🛠 **Admin Features**
+- **Manage Complaints**: Update complaint statuses and monitor user submissions.
+- **User Management**: View all users and their complaints.
+- **Insights Dashboard**: Track complaint trends and generate reports.
+
+### 🚀 **Tech Stack**
+- **Frontend**: React, Vite, Material Tailwind CSS
+- **Backend**: Golang
+- **Database**: Azure Cosmos DB
+- **Storage**: Azure Blob Storage
+- **Containerization**: Docker
+- **Configuration Management**: Viper
+- **Logging**: Logrus
+- **Authentication**: JWT
 
 ---
+## Azure Function Usage
+### **Endpoints**
+- **`/Test`** – Checks if the application is running.
+- **`/GetStats`** – Retrieves aggregated complaint statistics.
 
-## Prerequisites
+### **Cosmos DB & Container Creation**
+- The script automatically checks for the existence of the Cosmos DB and container.
+- If not found, it creates them to ensure smooth deployment.
+- **Why?** This automation ensures the database is always available and configured correctly for new deployments.
 
-Before running the application, ensure you have the following:
-
-- **Go 1.16 or later**: [Download Go](https://golang.org/dl/)
-- **Azure Cosmos DB Account**: Set up a Cosmos DB instance for data storage.
-- **Azure Blob Storage Account**: Configure Blob Storage for image uploads.
+### **Azure Blob Storage for File Uploads**
+- Used to store complaint-related images and documents securely.
+- Scalable, cost-efficient storage with access control for uploaded files.
 
 ---
-
-## Installation
-
-1. **Clone the Repository**:
-   ```sh
-   git clone https://github.com/yourusername/FixMyStreet.git
+## Deployment & Setup
+### 🏗 **How to Run the Application**
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/your-repo/FixMyStreet.git
    cd FixMyStreet
    ```
-
-2. **Install Dependencies**:
-   ```sh
-   go mod tidy
+2. **Grant execution permissions** to `deploy.sh`:
+   ```bash
+   chmod +x deploy.sh
    ```
-
-3. **Set Up Environment Variables**:
-   - Create a `secret.yml` file in the `server` directory based on the `secret.yml.template` file:
-     ```yaml
-     AZURE_COSMOSDB_PRIMARY_KEY: YOUR_KEY
-     JWT:
-       PRIVATE_KEY: "your-secret-key"
+3. **Run the deploy script**:
+   - For **production**:
+     ```bash
+     ./deploy.sh 1
      ```
-   - Replace `YOUR_KEY` with your actual Azure Cosmos DB primary key and set a secure `JWT.PRIVATE_KEY`.
-
-4. **Run the Application**:
-   ```sh
-   go run main.go
-   ```
-
----
-
-## Project Structure For Server
-
-```
-FixMyStreet/
-├── server/
-├── cdn
-│   ├── azure_blob.go
-│   └── upload.go
-├── config
-│   ├── init.go
-│   └── viper.go
-├── config.yaml
-├── controllers
-│   ├── auth.go
-│   ├── delete.complaints.go
-│   ├── get.complaints.go
-│   ├── login.auth.go
-│   ├── post.complaints.go
-│   ├── put.complaints.go
-│   └── signup.auth.go
-├── database
-│   ├── auth.db.go
-│   ├── complaints.db.go
-│   ├── config.cosmos.go
-│   ├── database.go
-│   ├── query.complaints.go
-│   ├── query.cosmo.go
-│   └── utils.db.go
-├── go.mod
-├── go.sum
-├── main.go
-├── middleware
-│   ├── admin.go
-│   ├── authenticator.go
-│   ├── cors.go
-│   └── jwt.go
-├── models
-│   └── user.go
-├── routes
-│   └── auth.go
-├── secret.yml
-├── secret.yml.template
-└── utils
-    └── hash.go
-
-```
+   - For **local development**:
+     ```bash
+     ./deploy.sh
+     ```
+4. **(Optional) Generate dummy complaints**:
+   - **Provide permission** to `login.sh`:
+     ```bash
+     chmod +x login.sh
+     ```
+   - Run `login.sh` to extract a token (update email/password if needed).
+   - Copy the token and paste it into `submit_complaints.sh`.
+   - **Provide permission** to `submit_complaints.sh`:
+     ```bash
+     chmod +x submit_complaints.sh
+     ```
+   - Run the script to create dummy complaints:
+     ```bash
+     ./submit_complaints.sh
+     ```
 
 ---
+## User Roles & Permissions
+| Role  | Actions |
+|--------|------------------------------------------------------------------|
+| **Admin** | View all complaints, update statuses, manage users, and edit complaints. |
+| **User** | Create, edit, and delete their own complaints. View insights and stats. |
 
-## API Endpoints
-
-### Authentication
-- **POST `/api/auth/login`**: User login.
-- **POST `/api/auth/signup`**: User signup.
-- **GET `/api/auth/users`**: Get all users (admin only).
-
-### Complaints
-- **POST `/api/complaints/create`**: Create a new complaint (authenticated users).
-- **GET `/api/complaints/all`**: Get all complaints (admin only).
-- **GET `/api/complaints/user/:id`**: Get complaints by user ID (authenticated users).
-- **GET `/api/complaints/complaint/:id`**: Get a specific complaint by ID (authenticated users).
-- **PUT `/api/complaints/update/:id`**: Update a complaint by ID (authenticated users).
-- **DELETE `/api/complaints/delete/:id`**: Delete a complaint by ID (authenticated users).
+### **Admin Credentials**
+- **Email**: `Ak@dev.com`
+- **Password**: `REDACTED`
 
 ---
-
-## License
-
-This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
+## Error Handling & Logging
+- **Logrus** for structured logging to track application errors.
+- **Viper** for configuration management to handle environment settings.
 
 ---
+## UI & Demo
+(Screenshots of the dashboard, complaint submission form, and admin panel.)
 
-This `README.md` provides a clear and concise overview of the project, installation steps, and API documentation. Adjust the content as needed to fit your specific project details.
+---
+## Future Enhancements
+- **Push Notifications**: Alert users about complaint updates.
+- **AI-Based Analysis**: Predict pothole severity from images.
+- **Automated Moderation**: AI-driven content moderation for complaint submissions.
+
+---
+## Conclusion
+FixMyStreet is an advanced, user-friendly pothole complaint management solution designed for scalability and efficiency. With **Azure services**, **Docker**, and **modern web technologies**, it ensures seamless complaint tracking and resolution.
+
+---
