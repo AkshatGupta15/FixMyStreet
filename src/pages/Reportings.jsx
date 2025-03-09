@@ -3,6 +3,7 @@ import axios from 'axios';
 import { TableWithSection } from '@/components/custom/customTable';
 import Loader from '@/components/custom/Loader';
 import { ComplaintsTable } from '@/components/custom/complaints.Table';
+import { ErrorPage } from '@/components/custom/ErrorPage';
 
 
 
@@ -27,7 +28,7 @@ function Reportings() {
     }, []);
 
     if (loading) return <Loader/>;
-    if (error) return <p>Error: {error.message}</p>;
+    if (error) return <ErrorPage error={error.message}/>;
 
     return (
         <div className='bg-white mx-2 md:mx-6 shadow-lg mt-0 rounded-sm'>

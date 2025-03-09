@@ -29,7 +29,7 @@ function Dashboard() {
     if (loading) return (
              <Loader/>
     );
-    if (error) return <p>Error: {error.message}</p>;
+    if (error) return <ErrorPage error={error.message}/>;
 
     return (
         <div className='bg-white mx-2 md:mx-6 shadow-lg mt-0 rounded-sm'>
