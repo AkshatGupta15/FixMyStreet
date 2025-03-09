@@ -28,6 +28,21 @@ app = func.FunctionApp(http_auth_level=func.AuthLevel.FUNCTION)
 #         status_code=201
 #     )
 
+@app.route(route="GetStats2", methods=["GET"])
+def get_stats(req: func.HttpRequest) -> func.HttpResponse:
+    logging.info('Processing a get stats request.')
+
+    stats = {
+        "total_complaints": 100,
+        "resolved_complaints": 80,
+        "pending_complaints": 20
+    }
+
+    return func.HttpResponse(
+        json.dumps(stats),
+        status_code=200,
+        mimetype="application/json"
+    )
 
 @app.route(route="GetStats", methods=["GET"])
 @app.cosmos_db_input(arg_name="documents", 
