@@ -19,9 +19,16 @@ function Reportings() {
                 setData(response.data);
                 setLoading(false);
             } catch (error) {
-                setError(error);
-                setLoading(false);
+                if (error.response.data === "No complaints found."){
+                    setData({all_complaints: []});
+                    setLoading(false);
+                }
+                else{   
+                    setError(error);
+                    setLoading(false);
+                }
             }
+                
         };
 
         fetchData();

@@ -2,7 +2,7 @@ import React from 'react';
 
 export function TableWithSection({ list, listname }) {
   return (
-    <div className="relative flex flex-col w-full h-full text-gray-700 bg-white shadow-md rounded-xl bg-clip-border">
+    <>{list ? (<div className="relative flex flex-col w-full h-full text-gray-700 bg-white shadow-md rounded-xl bg-clip-border">
      
       <div className=" px-0 overflow-scroll">
         <table className="w-full text-left table-auto min-w-max">
@@ -38,6 +38,6 @@ export function TableWithSection({ list, listname }) {
           </tbody>
         </table>
       </div>
-    </div>
+    </div>) : ""}</>
   );
 }

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { TableWithSection } from '@/components/custom/customTable';
 import Loader from '@/components/custom/Loader';
+import { ErrorPage } from '@/components/custom/ErrorPage';
 
 
 
@@ -18,8 +19,14 @@ function Dashboard() {
                 console.log(response.data);
                 setLoading(false);
             } catch (error) {
-                setError(error);
-                setLoading(false);
+                if (error.response.data === "No complaints found."){
+                    setData({});
+                    setLoading(false);
+                }
+                else{   
+                    setError(error);
+                    setLoading(false);
+                }
             }
         };
 
