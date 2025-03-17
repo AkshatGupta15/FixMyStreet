@@ -7,8 +7,8 @@
 
 # Define the API endpoint
 # Choose the URL based on argument
-PROD_URL="http://4.213.63.10/api/auth/login"  #production URL
-LOCAL_URL="http://localhost:8080/api/auth/login"   #local URL
+PROD_URL="http://4.213.63.10/api/complaints/create"  #production URL
+LOCAL_URL="http://localhost:8080/api/complaints/create"   #local URL
 if [ "$1" == "1" ]; then
     API_ENDPOINT="$PROD_URL"
     echo "Using production URL: $LOGIN_URL"
