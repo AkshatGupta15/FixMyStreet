@@ -29,7 +29,7 @@ func UploadStream(file multipart.File, fileName string) (string, error) {
 	}
 	AccountName := viper.GetString("AZURE_STORAGE_ACCOUNT_NAME")
 	if AccountName == "" {
-		AccountName = "fixmystreett"
+		AccountName = "fixmystreetstorage"
 	}
 	// Return the blob URL
 	blobURL := fmt.Sprintf("https://%s.blob.core.windows.net/%s/%s", AccountName, "images", fileName)
