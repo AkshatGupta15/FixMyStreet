@@ -20,9 +20,9 @@ fi
 echo "🔧 Setting API_BASE_URL to $API_BASE_URL..."
 echo "VITE_API_BASE_URL=$API_BASE_URL" > "$ENV_FILE"
 
-# echo "🚀 Pulling latest changes..."
-# git fetch origin
-# git reset --hard origin/main
+echo "🚀 Pulling latest changes..."
+git fetch origin
+git reset --hard origin/main
 
 echo "🛠️ Building frontend image..."
 docker build -t $FRONTEND_IMAGE .
