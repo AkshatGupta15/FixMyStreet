@@ -3,7 +3,7 @@
 ## Overview
 FixMyStreet is a modern pothole complaint management system built using **React (Frontend)** and **Golang (Backend)**. It allows users to report potholes, track complaint statuses, and gain insights through a detailed dashboard.
 
-The application is deployed on an **Azure VM** at **[http://4.213.63.10/](http://4.213.63.10/)** and leverages **Azure Cosmos DB** for data storage, **Azure Blob Storage** for file uploads, and **Docker** for containerization.
+The application is deployed on an **Azure VM** at **[http://20.39.248.149](http://20.39.248.149)** and leverages **Azure Cosmos DB** for data storage, **Azure Blob Storage** for file uploads, and **Docker** for containerization.
 
 ---
 ## Features

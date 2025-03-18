@@ -7,7 +7,7 @@
 
 # Define the API endpoint
 # Choose the URL based on argument
-PROD_URL="http://4.213.63.10/api/complaints/create"  #production URL
+PROD_URL="http://20.39.248.149/api/complaints/create"  #production URL
 LOCAL_URL="http://localhost:8080/api/complaints/create"   #local URL
 
 

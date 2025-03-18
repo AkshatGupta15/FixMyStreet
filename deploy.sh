@@ -9,7 +9,7 @@ ENV_FILE=".env"
 
 # Determine API_BASE_URL based on the argument
 if [ "$1" == "1" ]; then
-    API_BASE_URL="http://4.213.63.10"  # Production
+    API_BASE_URL="http://20.39.248.149"  # Production
 elif [ -n "$1" ]; then
     API_BASE_URL="$1"  # Custom URL from argument
 else
@@ -20,9 +20,9 @@ fi
 echo "🔧 Setting API_BASE_URL to $API_BASE_URL..."
 echo "VITE_API_BASE_URL=$API_BASE_URL" > "$ENV_FILE"
 
-echo "🚀 Pulling latest changes..."
-git fetch origin
-git reset --hard origin/main
+# echo "🚀 Pulling latest changes..."
+# git fetch origin
+# git reset --hard origin/main
 
 echo "🛠️ Building frontend image..."
 docker build -t $FRONTEND_IMAGE .
