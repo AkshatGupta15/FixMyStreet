@@ -15,7 +15,7 @@ function Reportings() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('https://func-fixmystreet.azurewebsites.net/api/GetStats?code=REDACTED%3D%3D');
+                const response = await axios.get('https://funcfixmystreet.azurewebsites.net/api/GetStats?code=REDACTED%3D%3D');
                 setData(response.data);
                 setLoading(false);
             } catch (error) {
