@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import {
   Card,
@@ -65,9 +66,9 @@ export function LoginPage() {
         </Button>
         <Typography color="gray" className="mt-4 text-center font-normal">
           Don't have an account?{" "}
-          <a href="/register" className="font-medium text-gray-900">
+          <Link to="/register" className="font-medium text-gray-900">
             Sign Up
-          </a>
+          </Link>
         </Typography>
       </form>
     </Card>

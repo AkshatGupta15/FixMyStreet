@@ -9,7 +9,7 @@ ENV_FILE=".env"
 
 # Determine API_BASE_URL based on the argument
 if [ "$1" == "1" ]; then
-    API_BASE_URL="http://20.39.248.149"  # Production
+    API_BASE_URL="${PROD_HOST:?set PROD_HOST, e.g. http://<server-ip>}"  # Production
 elif [ -n "$1" ]; then
     API_BASE_URL="$1"  # Custom URL from argument
 else

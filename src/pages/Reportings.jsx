@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import { STATS_URL } from '@/constants';
 import { TableWithSection } from '@/components/custom/customTable';
 import Loader from '@/components/custom/Loader';
 import { ComplaintsTable } from '@/components/custom/complaints.Table';
@@ -15,11 +16,11 @@ function Reportings() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('https://funcfixmystreet.azurewebsites.net/api/GetStats?code=REDACTED%3D%3D');
+                const response = await axios.get(STATS_URL);
                 setData(response.data);
                 setLoading(false);
             } catch (error) {
-                if (error.response.data === "No complaints found."){
+                if (error.response?.data === "No complaints found."){
                     setData({all_complaints: []});
                     setLoading(false);
                 }

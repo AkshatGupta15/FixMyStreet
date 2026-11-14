@@ -1,4 +1,6 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { asset } from '@/constants';
 
 const NotFoundPage = () => {
   return (
@@ -32,12 +34,12 @@ const NotFoundPage = () => {
           </div>
           <div className="mb-10 md:mb-0">
             <button className="text-lg font-light outline-none focus:outline-none transform transition-all hover:scale-110 text-white py-2 px-3 rounded-md bg-blue-500 ">
-              <i className="mdi mdi-arrow-left"></i><a href='/'>Go Back</a>
+              <i className="mdi mdi-arrow-left"></i><Link to='/'>Go Back</Link>
             </button>
           </div>
         </div>
         <div className="w-full md:w-1/2 text-center flex justify-center items-center">
-        <img src='/404.png' alt="404" className="w-96 md:w-[450px] mt-10" />
+        <img src={asset('404.png')} alt="404" className="w-96 md:w-[450px] mt-10" />
         </div>
       </div>
       <div className="w-64 md:w-96 h-96 md:h-full bg-blue-200 bg-opacity-30 absolute -top-64 md:-top-96 right-20 md:right-32 rounded-full pointer-events-none -rotate-45 transform"></div>

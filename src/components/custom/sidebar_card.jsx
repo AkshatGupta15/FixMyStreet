@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { asset } from "@/constants";
 import {
   Card,
   Typography,
@@ -39,13 +40,13 @@ export function SidebarCard({ open, handleOpen, largeScreen }) {
       className="h-[calc(100vh-2rem)] w-full max-w-[20rem] p-4 shadow-xl shadow-blue-gray-900/5"
     >
       <div className="mb-2 flex items-center gap-4 p-4">
-       <a href="/">
+       <Link to="/">
        <img
-          src="/logo.png"
+          src={asset("logo.png")}
           alt="brand"
           className="h-14"
         />
-       </a>
+       </Link>
       </div>
       <List>
         <Accordion
@@ -162,8 +163,8 @@ export function SidebarCard({ open, handleOpen, largeScreen }) {
         </Typography>
         <div className="mt-4 flex justify-end">
           <Typography
-            as="a"
-            href="/terms"
+            as={Link}
+            to="/terms"
             variant="small"
             className="font-medium text-blue-500"
           >

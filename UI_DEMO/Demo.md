@@ -49,7 +49,7 @@ The final step involves uploading any relevant files or images to support the co
 ![File Upload](images/5.png)
 
 ## User Signup & Login
-The user signup and login process is shown below in a two-image row format.
+Sign up and login screens.
 
 <div align="center">
     <img src="images/8.png" width="45%">
@@ -59,6 +59,4 @@ The user signup and login process is shown below in a two-image row format.
 ## Application Demo Video
 To get a complete walkthrough of the application, watch the demo video below:
 
-[![FixMyStreet Demo](images/video_thumbnail.png)](video_link_here)
-
-*(Click on the thumbnail to watch the demo video.)*
+[Demo_Video.mov](Demo_Video.mov)

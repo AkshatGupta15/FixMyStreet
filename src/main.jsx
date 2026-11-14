@@ -7,6 +7,10 @@ import { extendTheme } from "@chakra-ui/react";
 import { BrowserRouter } from "react-router-dom";
 import { ThemeProvider } from "@material-tailwind/react";
 import { PrimeReactProvider } from 'primereact/api';
+import { IS_DEMO } from "./constants";
+import { installDemoApi } from "./demo/mockApi";
+
+if (IS_DEMO) installDemoApi();
 // import 'primeflex/primeflex.css';
 // import 'primereact/resources/primereact.css';
 // import 'primereact/resources/themes/lara-light-indigo/theme.css';
@@ -21,7 +25,7 @@ const theme = extendTheme({ config });
 
 ReactDOM.createRoot(document.getElementById("root")).render(
     <React.StrictMode>
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
             <PrimeReactProvider>
                 <ThemeProvider>
                     <ChakraProvider theme={theme}>

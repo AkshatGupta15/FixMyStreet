@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Define URLs
-PROD_URL="http://20.39.248.149/api/auth/login"  #production URL
+PROD_URL="${PROD_HOST:-http://<server-ip>}/api/auth/login"  #production URL
 LOCAL_URL="http://localhost:8080/api/auth/login"   #local URL
 
 # Choose the URL based on argument

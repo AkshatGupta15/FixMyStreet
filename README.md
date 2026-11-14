@@ -1,120 +1,153 @@
-# FixMyStreet - Pothole Complaint Management System
+# FixMyStreet
 
-## Overview
-FixMyStreet is a modern pothole complaint management system built using **React (Frontend)** and **Golang (Backend)**. It allows users to report potholes, track complaint statuses, and gain insights through a detailed dashboard.
+A complaint management system for civic issues such as potholes, broken streetlights and overflowing drains. Citizens report a problem with a photo and its location, and admins track it from Pending to Resolved.
 
-The application is deployed on an **Azure VM** at **[http://20.39.248.149](http://20.39.248.149)** and leverages **Azure Cosmos DB** for data storage, **Azure Blob Storage** for file uploads, and **Docker** for containerization.
+React frontend, Go backend, Azure Cosmos DB, Azure Blob Storage and an Azure Function for statistics, shipped with Docker.
 
----
+**Live demo:** https://akshatgupta15.github.io/FixMyStreet/
+
+The demo runs the real frontend with sample data kept in your browser, so no backend is needed. Sign in with any email and password. An email that starts with `admin` (for example `admin@demo.dev`) opens the admin view.
+
+[![Deploy demo](https://github.com/AkshatGupta15/FixMyStreet/actions/workflows/pages.yml/badge.svg)](https://github.com/AkshatGupta15/FixMyStreet/actions/workflows/pages.yml)
+
+## Screenshots
+
+### Complaints board
+Citizens see their own complaints. Admins see every complaint.
+
+![Complaints board](UI_DEMO/images/1.png)
+
+### Analytics
+Counts by status, category and village, served by an Azure Function.
+
+![Analytics dashboard](UI_DEMO/images/2.png)
+
+### Reporting
+All complaints in a searchable, paginated table.
+
+![Reporting table](UI_DEMO/images/3.png)
+
+### Complaint details and editing
+Citizens can edit everything except the status. Only admins can change the status.
+
+<p align="center">
+  <img src="UI_DEMO/images/10.png" width="49%" alt="Complaint details">
+  <img src="UI_DEMO/images/11.png" width="49%" alt="Editing a complaint">
+</p>
+
+### Reporting a new complaint
+A three-step form: details, location, then a photo.
+
+<p align="center">
+  <img src="UI_DEMO/images/4.png" width="32%" alt="Step 1: details">
+  <img src="UI_DEMO/images/6.png" width="32%" alt="Step 2: location">
+  <img src="UI_DEMO/images/5.png" width="32%" alt="Step 3: photo upload">
+</p>
+
+### Sign up and login
+
+<p align="center">
+  <img src="UI_DEMO/images/8.png" width="49%" alt="Sign up">
+  <img src="UI_DEMO/images/9.png" width="49%" alt="Login">
+</p>
+
+A full walkthrough video is in [UI_DEMO/Demo_Video.mov](UI_DEMO/Demo_Video.mov).
+
 ## Features
-### 🌟 **User Features**
-- **Dashboard**: View all complaints and statistics categorized by status and location.
-- **Complaint Management**: Easily create, edit, and delete complaints.
-- **Authentication**: Secure login using JWT.
-- **File Uploads**: Users can upload images and documents to support their complaints.
 
-### 🛠 **Admin Features**
-- **Manage Complaints**: Update complaint statuses and monitor user submissions.
-- **User Management**: View all users and their complaints.
-- **Insights Dashboard**: Track complaint trends and generate reports.
+- Report a complaint with title, description, category, coordinates, village, street and a photo
+- Photos are uploaded to Azure Blob Storage
+- JWT authentication with two roles: citizens manage their own complaints, admins manage all of them and set the status
+- Status workflow: Pending, In Progress, Resolved, Closed
+- Analytics by status, category and village from an Azure Function (`azure_func/`)
+- Searchable, paginated reporting table
+- One-command Docker deployment with `deploy.sh`
 
-### 🚀 **Tech Stack**
-- **Frontend**: React, Vite, Material Tailwind CSS
-- **Backend**: Golang
-- **Database**: Azure Cosmos DB
-- **Storage**: Azure Blob Storage
-- **Containerization**: Docker
-- **Configuration Management**: Viper
-- **Logging**: Logrus
-- **Authentication**: JWT
+## Architecture
 
----
-## Azure Function Usage
-### **Endpoints**
-- **`/Test`** – Checks if the application is running.
-- **`/GetStats`** – Retrieves aggregated complaint statistics.
+```
+React + Vite (port 3000)
+   |  REST + JWT
+   v
+Go API, Gin (port 8080) ----> Azure Cosmos DB (users, complaints)
+   |
+   +------------------------> Azure Blob Storage (complaint photos)
 
-### **Cosmos DB & Container Creation**
-- The script automatically checks for the existence of the Cosmos DB and container.
-- If not found, it creates them to ensure smooth deployment.
-- **Why?** This automation ensures the database is always available and configured correctly for new deployments.
+Azure Function /api/GetStats ----> reads Cosmos DB, returns aggregated counts
+```
 
-### **Azure Blob Storage for File Uploads**
-- Used to store complaint-related images and documents securely.
-- Scalable, cost-efficient storage with access control for uploaded files.
+## Tech stack
 
----
-## Deployment & Setup
-### 🏗 **How to Run the Application**
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/your-repo/FixMyStreet.git
-   cd FixMyStreet
-   ```
-2. **Grant execution permissions** to `deploy.sh`:
-   ```bash
-   chmod +x deploy.sh
-   ```
-3. **Run the deploy script**:
-   - For **production**:
-     ```bash
-     ./deploy.sh 1
-     ```
-   - For **local development**:
-     ```bash
-     ./deploy.sh
-     ```
-4. **(Optional) Generate dummy complaints**:
-   - **Provide permission** to `login.sh`:
-     ```bash
-     chmod +x login.sh
-     ```
-   - Run `login.sh` to extract a token (update email/password if needed).
-   - Copy the token and paste it into `submit_complaints.sh`.
-   - **Provide permission** to `submit_complaints.sh`:
-     ```bash
-     chmod +x submit_complaints.sh
-     ```
-   - Run the script to create dummy complaints:
-     ```bash
-     ./submit_complaints.sh
-     ```
+| Layer | Tools |
+|---|---|
+| Frontend | React 19, Vite, Material Tailwind, Chakra UI, Zustand, React Router |
+| Backend | Go, Gin, Viper (config), Logrus (logging), JWT |
+| Data | Azure Cosmos DB, Azure Blob Storage |
+| Serverless | Azure Functions (Python) |
+| Delivery | Docker, shell deploy script, GitHub Pages for the demo |
 
----
-## User Roles & Permissions
-| Role  | Actions |
-|--------|------------------------------------------------------------------|
-| **Admin** | View all complaints, update statuses, manage users, and edit complaints. |
-| **User** | Create, edit, and delete their own complaints. View insights and stats. |
+## API
 
-### **Admin Credentials**
-- **Email**: `Ak@dev.com`
-- **Password**: `REDACTED`
+| Method | Path | Purpose |
+|---|---|---|
+| POST | `/api/auth/signup` | Create an account |
+| POST | `/api/auth/login` | Get a JWT |
+| GET | `/api/auth/whoami` | Current user |
+| GET | `/api/auth/users` | All users |
+| POST | `/api/complaints/create` | Create a complaint (multipart, with photo) |
+| GET | `/api/complaints/all` | Own complaints, or all of them for an admin |
+| GET | `/api/complaints/complaint/:id` | One complaint |
+| PUT | `/api/complaints/:id` | Update a complaint (status: admin only) |
+| DELETE | `/api/complaints/:id` | Delete a complaint |
+| GET | `GetStats` (Azure Function) | Counts by status, category and village |
 
----
-## Error Handling & Logging
-- **Logrus** for structured logging to track application errors.
-- **Viper** for configuration management to handle environment settings.
+## Run locally
 
----
+Requirements: Node 20+, Go 1.23+, and an Azure Cosmos DB account and Storage account.
 
+```bash
+git clone https://github.com/AkshatGupta15/FixMyStreet.git
+cd FixMyStreet
 
-## UI & Demo  
-To explore the user interface, navigate to the `UI_DEMO` directory and open `Demo.md`.  
-This file contains screenshots showcasing various UI components, including:  
-- The **dashboard**, displaying complaint statistics and insights.  
-- The **complaint submission process**, detailing step-by-step entry fields.  
-- The **admin panel**, where administrators can review and manage complaints.  
+# Backend secrets (git-ignored)
+cp server/secret.yml.template server/secret.yml   # then fill in your keys
+# Account names and database name live in server/config.yaml
 
+# Frontend settings
+cp .env.example .env
 
----
-## Future Enhancements
-- **Push Notifications**: Alert users about complaint updates.
-- **AI-Based Analysis**: Predict pothole severity from images.
-- **Automated Moderation**: AI-driven content moderation for complaint submissions.
+# Backend
+cd server && go run main.go
 
----
-## Conclusion
-FixMyStreet is an advanced, user-friendly pothole complaint management solution designed for scalability and efficiency. With **Azure services**, **Docker**, and **modern web technologies**, it ensures seamless complaint tracking and resolution.
+# Frontend, in another terminal
+npm install && npm run dev        # http://localhost:3000
+```
 
----
+To run only the frontend with sample data, set `VITE_DEMO=true` in `.env`.
+
+### Docker
+
+```bash
+./deploy.sh                      # local, API at http://localhost:8080
+PROD_HOST=http://<server-ip> ./deploy.sh 1   # on a server
+```
+
+### Sample data
+
+`scripts/submit_complaints.sh` creates 16 sample complaints with photos from `scripts/images/`. Get a token first with `scripts/login.sh` (it reads `PASSWORD` from the environment).
+
+## Demo deployment
+
+`.github/workflows/pages.yml` builds the frontend with `VITE_DEMO=true` and publishes it to GitHub Pages on every push to `main`. In that build `src/demo/mockApi.js` answers the API calls in the browser, so the hosted demo needs no server.
+
+## Project structure
+
+```
+src/            React app (pages, components, hooks, stores)
+src/demo/       In-browser API used by the GitHub Pages demo
+server/         Go API (routes, controllers, database, middleware, cdn)
+azure_func/     Azure Function for statistics
+scripts/        Login and sample-data scripts
+UI_DEMO/        Screenshots and walkthrough video
+deploy.sh       Docker build and run
+```

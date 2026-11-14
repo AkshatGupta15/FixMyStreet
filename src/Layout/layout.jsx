@@ -1,6 +1,8 @@
 import { SidebarWithLogo } from "@/components/custom/sidebar";
 import { Box, Flex, Spinner } from "@chakra-ui/react";
 import { Outlet, useLocation } from "react-router-dom";
+import { IS_DEMO } from "@/constants";
+import { resetDemoData } from "@/demo/mockApi";
 
 // instead of adding the Sidebar component to every page, we can add it only once to the PageLayout component and wrap the children with it. This way, we can have a sidebar on every page except the AuthPage.
 
@@ -31,6 +33,7 @@ const PageLayout = ({ children }) => {
             <Box className={`flex-1 h-full  items-center overflow-y-auto p-4 scroll-smooth mt-20 md:mt-12 ${canRenderSidebar ? "ml-4 md:ml-72" : ""}`}>
                 {children || <Outlet />}
             </Box>
+            {IS_DEMO ? <DemoNote /> : null}
         </Flex>
     );
 };
@@ -44,3 +47,24 @@ const PageLayoutSpinner = () => {
         </Flex>
     );
 };
+
+// Shown only in the GitHub Pages demo build.
+const DemoNote = () => (
+    <div className="fixed bottom-3 right-3 z-[10000] max-w-xs rounded-md bg-gray-900/90 px-3 py-2 text-xs text-white shadow-lg">
+        <p className="font-semibold">Live demo with sample data</p>
+        <p className="mt-1">
+            Sign in with any email and password. An email starting with <code>admin</code> opens the admin view.
+            Changes stay in this browser.
+        </p>
+        <button
+            type="button"
+            className="mt-1 underline"
+            onClick={() => {
+                resetDemoData();
+                window.location.reload();
+            }}
+        >
+            Reset sample data
+        </button>
+    </div>
+);

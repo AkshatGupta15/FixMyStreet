@@ -5,6 +5,7 @@ import { ComplaintCard } from "@/components/custom/complaintCard";
 import Loader from "@/components/custom/Loader";
 import { Button, Typography } from "@material-tailwind/react";
 import { ErrorPage } from "@/components/custom/ErrorPage";
+import { asset } from "@/constants";
 const HomePage = () => {
   const user = JSON.parse(localStorage.getItem("user"));
   const role = user.role;
@@ -12,7 +13,6 @@ const HomePage = () => {
   const [open, setOpen] = useState(false);
   const [createComplaintDialogBox, setCreateComplaintDialogBox] = useState(false);
   const handleDialogOpenForComplaintCreation = () => {
-    console.log("CLcike")
     setCreateComplaintDialogBox(!createComplaintDialogBox);
   }
 
@@ -43,7 +43,7 @@ const HomePage = () => {
       ) : (
         <div className="w-full h-screen flex flex-col items-center justify-center p-4">
   <img 
-    src="/no_data.jpg" 
+    src={asset("no_data.jpg")} 
     alt="No complaints found" 
     className="w-96 max-w-md mx-auto mb-8" 
     loading="lazy" 
